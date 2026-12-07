@@ -1,0 +1,1002 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>渡口 · 和刘看山聊聊</title><style>:root{--character:linear-gradient(135deg,#285748,#18362e)}
+:root{color-scheme:dark;--desk:#171819;--side:#1b1c1d;--rail:#151617;--card:#242527;--bubble:#27282a;--ink:#f1f1ef;--muted:#a1a2a4;--line:#323436;--soft:#303235;--accent:#a7caff;--user:#263b55;--chip:#282d34;--shadow:0 4px 16px #0002}
+*{box-sizing:border-box}body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.6 "Instrument Sans","PingFang SC","Microsoft YaHei",sans-serif}button,textarea,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,a,input,textarea,select{touch-action:manipulation}a{color:inherit}button{border:0;background:transparent;border-radius:10px;padding:7px 10px}button:hover:not(:disabled),.navitem:hover,.branch:hover,.leaf:hover,.root:hover,.aux:hover{background:var(--soft)}button:disabled{opacity:.42;cursor:default}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.app{height:100vh;height:100dvh;display:grid;grid-template-columns:72px clamp(215px,21vw,296px) minmax(0,1fr);overflow:hidden}.ic{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.iconbutton{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;flex:none}.rail{display:flex;align-items:center;flex-direction:column;gap:12px;padding:22px 0 14px;background:var(--rail);border-right:1px solid var(--line)}.monogram{width:40px;height:40px;display:grid;place-items:center;color:#f6f6ed;background:#373b3d;font-family:"Songti SC","STSong",serif;font-size:22px;text-decoration:none;border-radius:13px}.railnav{display:grid;gap:9px;margin-top:28px}.navitem{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;text-decoration:none}.navitem[aria-current=page]{background:var(--soft)}.rail .bottom{margin-top:auto}.sidebar{background:var(--side);border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column;overflow:auto;padding:23px 15px 14px;scrollbar-width:thin}.sidetop{display:flex;align-items:center;justify-content:space-between;gap:6px}.sidetop strong{font-size:20px;letter-spacing:.02em}.side-actions{display:flex;gap:2px}.side-actions .iconbutton{width:32px;height:32px}.search{margin:18px 0 24px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--card);color:var(--muted)}.search .ic{width:16px;height:16px}.search input{min-width:0;width:100%;border:0;outline:none;background:transparent;font-size:13px}.sidecaption,.sidebar summary{font-size:12px;color:var(--muted);font-weight:600}.sidecaption{margin:0 8px 8px}summary{list-style:none}summary::-webkit-details-marker{display:none}#outline>summary{margin:0 8px 8px}#outline>summary:after,.settings summary:after,.turn details>summary:after,.note details>summary:after{content:'⌄';margin-left:6px}.root,.branch,.leaf{display:flex;align-items:center;text-decoration:none;color:var(--ink);border-radius:8px}.root,.branch{padding:8px 9px;gap:9px;font-weight:530}.root .ic,.branch .ic{width:17px;height:17px;color:var(--muted)}.branch small{margin-left:auto}.root[aria-current],.branch[aria-current],.leaf[aria-current]{background:var(--soft);color:var(--ink)}.tree-list{list-style:none;padding:0;margin:4px 0}.tree-list .tree-list{margin:1px 0 6px 17px;padding-left:12px;border-left:1px solid var(--line)}.leaf{font-size:12px;color:var(--muted);line-height:1.55;padding:4px 7px;overflow-wrap:anywhere}.settings{margin-top:auto;padding-top:18px}.settings>details{padding:10px 5px;border-top:1px solid var(--line)}.settings button,.small{font-size:13px}.side-help,.context,small,.muted{font-size:12px;color:var(--muted)}.side-help{margin:10px 0;line-height:1.7}#projects{width:100%;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 monospace}
+.room{position:relative;min-width:0;height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}.roomhead{z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:14px clamp(14px,3.5vw,50px) 8px;background:var(--desk)}.identity{grid-column:2;display:flex;flex-direction:column;align-items:center;text-decoration:none;gap:3px}.avatar{display:block;border-radius:50%;background-color:white;background-image:var(--character);background-repeat:no-repeat;background-size:178%;background-position:59% 32%;width:58px;height:58px}.identity b{border-radius:20px;background:var(--soft);font-size:12px;line-height:1.55;padding:1px 10px;font-weight:600}.roomhead .utility{justify-self:end;font-size:12px;display:flex;gap:6px;align-items:center;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:6px 10px}.utility .ic{width:15px;height:15px}.mobile-only,.mobilebar,.scrim{display:none}
+.stream{overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding:15px}.inner,.dock-inner{width:min(100% - 70px,900px);margin:auto}.inner{padding:8px 0 20px}.intro{color:var(--muted);font-size:14px;margin:5px 0 17px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.7vw,33px);font-weight:640;line-height:1.35}h2{font-size:18px;margin:16px 0 8px}h3{font-size:16px}.home-known #pagehead{display:none}.home-empty .inner{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:20px;padding-bottom:30px}.home-empty #pagehead{text-align:center}.home-empty .intro{max-width:405px;margin:10px auto 14px}.heroavatar{display:none}.home-empty .heroavatar{display:block;margin:0 auto 17px;width:100px;height:100px;border:1px solid var(--line);border-radius:30px;background:white var(--character) no-repeat 52% 44%/185%}.examples{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.examples button,.aux{border:1px solid var(--line);border-radius:20px;background:var(--card);font-size:13px;padding:6px 13px}
+.turn{margin:10px 0 25px}.user{width:fit-content;max-width:83%;margin:0 0 15px auto;padding:10px 16px;background:var(--user);border-radius:18px 18px 5px 18px;white-space:pre-wrap;overflow-wrap:anywhere}.speaker{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.answer,.wait{background:var(--bubble);border-radius:18px 18px 18px 5px;width:fit-content;max-width:94%;padding:13px 17px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.72}.wait{color:var(--muted)}.turn .context{margin:5px 10px}.turn>details{margin:6px 3px;font-size:12px;color:var(--muted)}.turn>details>summary{display:inline-block;padding:4px 8px;border-radius:7px}.turn>details>summary:hover{background:var(--soft)}.taglink{display:inline-block;font-size:12px;margin:4px 5px 2px 0;padding:4px 9px;text-decoration:none;background:var(--chip);color:var(--accent);border-radius:8px}.refs a,.link{color:var(--accent);overflow-wrap:anywhere}.refs a{display:block;margin:5px 0}.trail,.toplink{font-size:12px;color:var(--muted);margin-bottom:7px}.note,.entry,.panel{padding:16px;border:1px solid var(--line);background:var(--card);border-radius:16px;margin:9px 0}.note.focused{border-color:var(--accent)}.note p,.entry p,.body,.field span{white-space:pre-wrap;overflow-wrap:anywhere}.note p,.entry p{margin:7px 0}.kind{color:var(--accent)}.note details{margin-top:10px;font-size:13px}.note blockquote{border-left:2px solid var(--muted);padding-left:10px;margin:9px 0;color:var(--muted)}.field{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px;margin:6px 0}.field b{font-size:13px;color:var(--muted)}.empty{color:var(--muted);padding:15px 0}.dock{background:var(--desk);padding:7px 0 max(15px,env(safe-area-inset-bottom));z-index:2}.composer{margin:0}.compose-line{display:flex;align-items:flex-end;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:5px 6px 5px 10px}.compose-line:focus-within{border-color:var(--muted)}.compose-line textarea{flex:1;min-width:0;display:block;resize:none;background:transparent;border:none;outline:none;line-height:23px;font:inherit;padding:7px 2px;height:38px;max-height:108px}.compose-line button{width:37px;height:37px}.compose-line .action{background:var(--ink);color:var(--desk)}.compose-line .action:disabled{background:transparent;color:var(--muted);opacity:.65}.formmeta{min-height:19px;display:flex;justify-content:space-between;gap:8px;margin:3px 9px 0;color:var(--muted);font-size:11px}.formmeta small{font-size:11px}#error{font-size:12px;color:#f58c87}#error:empty{display:none}.dock #ask{font-size:12px;display:none}.topic-view .dock #ask{display:block;margin:0 12px 5px;color:var(--muted)}.topic-view #pagehead{margin:9px 0 16px}
+@media(max-width:760px){
+:root{color-scheme:light;--desk:#fbfbfc;--side:#fbfbfc;--rail:#fff;--card:#fff;--bubble:#eaeaea;--ink:#121316;--muted:#686b71;--line:#e0e1e5;--soft:#ededee;--accent:#315e97;--user:#c7dffb;--chip:#edf2f8}.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}.sidebar{position:fixed;inset:0 auto 0 0;width:min(83vw,325px);transform:translateX(-110%);visibility:hidden;z-index:6;box-shadow:var(--shadow);padding:20px 15px max(14px,env(safe-area-inset-bottom));transition:transform .2s ease}.drawer-open .sidebar{transform:none;visibility:visible}.drawer-open .scrim{display:block;background:#171a1e35;position:fixed;inset:0;z-index:5;border-radius:0}.mobile-only{display:grid}.roomhead{padding:9px 14px 4px;align-items:start}.roomhead .iconbutton,.roomhead .utility{background:#fff;border:1px solid var(--line);box-shadow:0 1px 5px #00000008}.roomhead .utility{width:38px;height:38px;justify-content:center}.utility span{display:none}.utility .ic{width:18px;height:18px}.avatar{height:52px;width:52px;border:1px solid var(--line)}.identity{gap:1px}.identity b{background:#f3f3f4;padding:0 9px;border:1px solid var(--line);font-size:11px}.inner,.dock-inner{width:calc(100% - 26px)}.inner{padding:8px 0 11px}.turn{margin:8px 0 19px}.answer,.wait,.user{font-size:15px;line-height:1.63;padding:10px 13px}.answer,.wait{max-width:96%}.user{max-width:86%;margin-bottom:12px}.home-empty .heroavatar{width:88px;height:88px}.home-empty .intro{max-width:305px}.dock{padding:4px 0 max(6px,env(safe-area-inset-bottom))}.compose-line,.mobilebar{background:#fff;border:1px solid var(--line);border-radius:26px}.formmeta{margin:1px 9px;min-height:0}.formmeta #status{font-size:10px}.mobilebar{display:flex;gap:2px;padding:3px;margin-top:3px}.mobilebar .navitem{width:auto;min-width:0;height:42px;flex:1;flex-direction:column;gap:0;border-radius:24px;color:var(--muted)}.mobilebar .navitem .ic{width:17px;height:17px}.mobilebar .navitem span{font-size:9px;line-height:11px}.mobilebar .navitem[aria-current]{background:var(--soft);color:var(--ink)}.note,.entry{padding:12px}.sidebar .search{margin:14px 0 18px}.settings{margin-top:12px}.topic-view #pagehead{margin:4px 0 10px}h1{font-size:25px}.intro{font-size:13px}.home-empty h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+.rule-grid,.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.rule-group h2{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px}.rule-group h2 small{font-weight:400}.rule-overview{display:flex;align-items:baseline;gap:12px;margin:0 0 18px;padding:12px 15px;border:1px solid #82704c;border-radius:12px;background:#86703b14}.rule-overview b{font-size:13px;white-space:nowrap;color:#e1bd73}.rule-overview p{font-size:13px;color:var(--muted)}.topic-note{margin:0 0 12px;padding:17px}.topic-note>h3{font-size:17px;line-height:1.45;margin:4px 0 10px}.topic-note .read-field{margin:12px 0}.read-field h4{color:var(--muted);font-size:12px;font-weight:550;margin:0 0 3px}.read-field p{font-size:14px;margin:0}.topic-note>details{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.topic-note summary{color:var(--muted)}.topic-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.topic-actions .link,.return-chat{font-size:12px}.return-chat{color:var(--accent);padding:4px 0}.case-list .byline{color:var(--muted);font-size:13px}.case-list .refs{font-size:13px}.topic-note.stories blockquote{font-size:16px;color:var(--ink);border-color:var(--accent)}.rule-group .kind{color:var(--muted)}.rule-group .topic-note:first-of-type{border-top:2px solid var(--muted)}.rule-jumps{display:none}
+@media(max-width:1100px){.route-grid{grid-template-columns:1fr}}
+@media(max-width:960px){.rule-grid{grid-template-columns:1fr}.rule-jumps{display:flex;gap:8px;margin-bottom:12px}.rule-group{scroll-margin-top:8px}}
+@media(max-width:760px){.rule-overview{display:block;padding:10px 12px}.rule-overview b{color:#795822}.rule-overview p{margin-top:3px}.rule-grid,.route-grid{gap:5px}.topic-note{padding:14px}}
+@media(min-width:761px){.topic-view .dock{display:none}}
+.mindmap{display:grid;grid-template-columns:minmax(110px,.72fr) minmax(0,1.5fr);align-items:center;padding:clamp(18px,4vw,45px) clamp(12px,2vw,28px);border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle,color-mix(in srgb,var(--muted) 21%,transparent) 1px,transparent 1.3px) 0 0/15px 15px}
+.map-goal,.path-node{display:flex;flex-direction:column;text-decoration:none!important;color:var(--ink)!important;border-radius:14px;box-sizing:border-box}
+.map-goal{background:var(--user);padding:18px;gap:8px;border:1px solid var(--accent)}
+.map-goal small,.buyer-focus>small{font-size:.79rem;letter-spacing:.05em;color:var(--muted)}
+.map-goal strong{font-size:1.15rem}
+.paths{padding:0 0 0 30px;margin:0;list-style:none;position:relative}
+.paths:before,.paths li:before{content:'';height:2px;background:var(--muted);position:absolute;top:50%;left:0;width:30px}
+.paths li{padding:10px 0 10px 24px;position:relative}
+.paths li:before{width:24px}.paths li:after{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--muted)}
+.paths li:first-child:after{top:50%}.paths li:last-child:after{bottom:50%}.paths li:only-child:after{display:none}
+.path-node{background:var(--card);border:1px solid var(--line);border-left:4px solid #6da79c;padding:13px 17px;gap:5px}
+.paths li:nth-child(even) .path-node{border-left-color:#859eca}.path-node span{font-size:.86rem;color:var(--muted)}.map-goal:hover,.path-node:hover{outline:1px solid var(--accent)}
+.extra-view,.article-example{margin-top:16px}.buyer-focus,.stage-issue{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,30px)}
+.buyer-focus h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:4px 0 26px}.buyer-focus blockquote{font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.55;margin:8px 0 20px;border-left:3px solid var(--accent);padding-left:14px}
+.stage-strip{display:flex;flex-wrap:wrap;gap:5px}.stage-strip a{flex:1 1 70px;display:grid;gap:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 8px;text-align:center;text-decoration:none}.stage-strip small{font-size:11px;color:var(--muted)}.stage-strip [aria-current]{background:var(--user);border-color:var(--accent)}
+.stage-body h2{margin:22px 0 10px}.stage-issue{padding:16px 20px;margin:9px 0}.stage-issue h3{margin:6px 0}.stage-issue p{margin:5px 0 12px}.article-example{border-top:1px solid var(--line);padding-top:11px}.article-example summary,.extra-view summary{cursor:pointer}.article-example p{color:var(--muted)}
+@media(max-width:760px){.mindmap{grid-template-columns:1fr;padding:20px 14px}.map-goal{width:fit-content;max-width:95%;padding:11px 17px}.paths{margin-left:20px;padding:8px 0 0}.paths:before{width:2px;top:0;bottom:50%;height:auto}.paths li:first-child:after{top:0}.stage-strip a{font-size:13px;flex-basis:55px}}
+
+.trade-stages,.turn-topics{display:flex;flex-wrap:wrap;gap:7px}.trade-stages{margin:8px 0 17px}.trade-stages a,.turn-topics a{border:1px solid var(--line);border-radius:20px;padding:5px 12px;text-decoration:none;color:var(--muted);font-size:13px}.trade-stages a[aria-current]{color:var(--ink);background:var(--user);border-color:var(--accent)}.turn-topics{margin:7px 0}.turn-topics a{font-size:12px;padding:3px 10px;color:var(--accent)}
+.story-line{margin:10px 0;background:var(--card);padding:16px 20px;border:1px solid var(--line);border-radius:15px}.story-line p,.story-lesson p{margin:4px 0 7px}.story-title{display:block;text-decoration:none;color:var(--ink);font-size:18px;font-weight:650;margin:4px 0}.story-lesson{border-left:3px solid var(--accent);padding:3px 12px;margin:10px 0}.story-lesson small,.tree-purpose small{color:var(--muted)}.tree-purpose{display:grid;padding:8px 14px;border-left:2px solid var(--accent);margin:9px 0 10px 10px;line-height:1.4}.tree-purpose b{font-size:14px}
+
+.law-panel{border:1px solid var(--line);border-radius:12px;background:var(--desk);margin:15px 0 8px;padding:13px 15px}.law-panel h4{margin:0 0 8px}.law-filters{display:flex;gap:14px;flex-wrap:wrap}.law-filters label{flex:1 1 100px;display:grid;gap:3px}.law-filters label span,.law-result small,.law-scope{color:var(--muted);font-size:12px}.law-filters select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 9px}.law-result{margin-top:10px}.law-result p{margin:4px 0}.national-refs{display:flex;flex-wrap:wrap;gap:4px 15px}.national-refs a,.law-scope a{color:var(--accent)}.national-refs{margin:5px 0 8px;font-size:14px}
+.national-refs{display:grid;gap:4px}.law-cite button{font-size:12px;margin-left:10px}.official-excerpt{white-space:pre-line;overflow-wrap:anywhere;max-height:12rem;overflow:auto;color:var(--muted);font-size:13px}.official-excerpt:empty{display:none}.industry-atlas{margin:14px 0 22px;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.atlas-head h2{margin:2px 0}.atlas-head small,.atlas-steps small{color:var(--muted)}.atlas-steps{list-style:none;margin:14px 0 0;padding:0 0 0 12px}.atlas-steps li{position:relative;padding:0 0 9px 18px;border-left:1px solid var(--line)}.atlas-steps li:before{content:'';position:absolute;left:-5px;top:10px;width:8px;height:8px;background:var(--accent);border-radius:50%}.atlas-steps summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:10px}.atlas-steps summary:after{content:'⌄'}.atlas-steps summary small{margin-left:auto}.atlas-steps details[open] summary:after{content:'⌃'}.atlas-steps p{margin:7px 0}.industry-atlas select{max-width:100%}.person-card{margin:8px 0;border:1px solid var(--line);border-radius:13px;padding:12px 16px;background:var(--card)}.person-card summary{display:flex;align-items:baseline;gap:12px;justify-content:space-between;cursor:pointer}.person-card summary span{font-size:13px;color:var(--muted)}.person-card p{margin:8px 0 0}.quote-source{border-left:2px solid var(--line);padding:3px 12px;margin:12px 0}.quote-source blockquote{padding:0;margin:5px 0;border:0}.role-links{display:flex;gap:5px;flex-wrap:wrap}.story-line .read-field{margin:10px 0}/* Project navigation and reading surfaces */
+:root{--flow-accent:#a6d6c1;--flow-line:#426258;--flow-bg:#202d29;--flow-muted:#9fb4aa}
+@media(min-width:761px){.app{grid-template-columns:64px clamp(190px,17vw,252px) minmax(0,1fr)}.roomhead{min-height:62px;align-items:center;padding:10px clamp(20px,3vw,44px);border-bottom:1px solid var(--line)}.roomhead .identity{grid-column:1;grid-row:1;justify-self:start;flex-direction:row;gap:9px}.roomhead .avatar{width:34px;height:34px}.roomhead .identity b{background:none;font-size:14px;padding:0}.roomhead .utility,.roomhead .demo-chooser{grid-column:3;grid-row:1}.inner,.dock-inner{width:min(100% - 64px,900px)}.topic-view .inner{padding-top:30px}.turn{margin:24px 0 36px}}
+#pagehead .heroavatar{display:none}.home-empty #pagehead .heroavatar{display:block}.branch small:empty{display:none}.tree-purpose b{font-weight:500;font-size:13px}.tree-purpose{border-left-color:var(--flow-line)}.tree-list .tree-list{margin-bottom:12px}.tree-list>li:has(.branch[aria-current])>.branch,.rail .navitem[aria-current]{color:var(--flow-accent)}
+.room:has(.flow-atlas) #pagehead h1{font-size:13px;font-weight:550;letter-spacing:.12em;color:var(--flow-muted)}.room:has(.flow-atlas) #pagehead .intro{display:none}.room:has(.flow-atlas) #pagehead{margin:0 0 4px}
+.flow-atlas{background:none;border:0;padding:0;margin:0 0 24px}.flow-atlas .atlas-head{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:24px}.flow-atlas .atlas-head h2{font-family:'Songti SC',STSong,serif;font-size:clamp(26px,3.7vw,44px);margin:0;line-height:1.3;font-weight:650}.flow-atlas .atlas-head .link{font-size:12px;color:var(--muted);text-decoration:none;white-space:nowrap}.flow-atlas select{margin:0 0 15px;background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:8px}
+.flow-layout{display:grid;grid-template-columns:minmax(148px,.78fr) minmax(0,1.6fr);gap:clamp(18px,3vw,40px);align-items:start}.flow-stops{padding:0;margin:0}.flow-stops li{border:0;margin:0;padding:0;position:relative}.flow-stops li:before{display:none}.flow-stops li:not(:last-child):after{content:'';position:absolute;top:40px;bottom:-14px;left:21px;width:1px;background:var(--flow-line);pointer-events:none}.flow-stop{position:relative;text-align:left;display:flex;align-items:center;gap:13px;width:100%;min-height:62px;border-radius:12px;padding:9px 7px;color:var(--muted)}.flow-stop:hover:not(:disabled){background:var(--card)}.flow-stop b{font-size:15px;line-height:1.45;font-weight:500}.flow-stop[aria-pressed=true]{color:var(--flow-accent);background:var(--flow-bg)}.flow-stop[aria-pressed=true] b{font-weight:650}.flow-number{flex:none;position:relative;z-index:1;display:grid;place-items:center;border:1px solid var(--flow-line);border-radius:50%;background:var(--desk);width:29px;height:29px;font:12px/1 ui-monospace,monospace;font-variant-numeric:tabular-nums}.flow-stop[aria-pressed=true] .flow-number{background:var(--flow-accent);border-color:var(--flow-accent);color:#173b2d}
+.flow-detail{min-width:0;padding:clamp(18px,2.5vw,30px);border:1px solid var(--line);border-top:3px solid var(--flow-line);border-radius:3px 3px 16px 16px;background:var(--card);overflow-wrap:anywhere}.flow-index{color:var(--flow-muted);font-variant-numeric:tabular-nums;letter-spacing:.08em}.flow-detail h3{font-size:clamp(20px,2vw,27px);line-height:1.4;margin:6px 0 12px}.handoff{font-size:16px;line-height:1.8}.flow-roles{margin-top:18px}.flow-roles h4{font-size:12px;color:var(--muted);margin:0 0 4px}.flow-roles .taglink{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:12px}.flow-sources{border-top:1px solid var(--line);margin-top:18px;padding-top:10px}.flow-sources summary{font-size:13px;color:var(--flow-accent)}.flow-sources summary:after,.answer-more>summary:after{content:' ＋'}.flow-sources[open]>summary:after,.answer-more[open]>summary:after{content:' −'}.flow-sources a{display:block;font-size:14px;margin-top:8px}.stage-question{color:var(--muted);font-size:13px;margin:18px 0 0}.flow-detail .return-chat{color:var(--flow-accent)}
+.turn .answer-lead{font-size:16px;line-height:1.85;max-width:68ch;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}.answer-companies{font-size:13px;color:var(--muted);margin:6px 0}.turn:has(.answer-more[open]) .answer-companies{display:none}.turn .answer-more{font-size:14px;margin:8px 0 14px}.turn .answer-more>summary{color:var(--flow-accent);padding:5px 0}.turn .answer-more>.answer{margin-top:6px;line-height:1.85}.turn:has(.answer-more[open]) .answer-lead{display:none}.turn-topics a.map-preview{display:block;width:100%;color:var(--ink);background:var(--flow-bg);border:1px solid var(--flow-line);border-radius:12px;padding:13px 16px;margin:4px 0 3px}.map-preview b{font-size:14px}.map-preview span{display:block;color:var(--flow-muted);font-size:13px;line-height:1.6;margin-top:3px}.person-card{margin:0;border-radius:0;background:transparent;border-width:0 0 1px;padding:12px 4px}.role-materials{margin:20px 0}.role-materials>summary{font-weight:600}.story-line .story-extract{color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.flow-atlas+.extra-view{margin:16px 0}.role-materials .story-line{margin:8px 0}
+@media(max-width:760px){:root{--flow-accent:#235c48;--flow-bg:#e6f2eb;--flow-line:#8dac9b;--flow-muted:#506e5e}.flow-atlas .atlas-head{margin:4px 0 16px}.flow-layout{display:block}.flow-stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:14px}.flow-stops li:not(:last-child):after{display:none}.flow-stop{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px;gap:7px}.flow-stop[aria-pressed=true]{border-color:var(--flow-line)}.flow-stop[aria-pressed=true] .flow-number{color:#fff}.flow-stop b{font-size:13px}.flow-number{width:23px;height:23px;font-size:10px}.flow-detail{padding:17px}.flow-detail .handoff{font-size:15px}.turn .answer-lead{font-size:15px}.turn-topics a.map-preview{padding:10px 13px}.topic-view .inner{padding-top:12px}}
+
+
+.role-group{border-bottom:1px solid var(--line);padding:11px 2px}.role-group>summary{font-size:16px;font-weight:550}.role-group>summary:after,.role-materials>summary:after{content:" ＋";color:var(--muted)}.role-group[open]>summary:after,.role-materials[open]>summary:after{content:" −"}.role-group .person-card{margin-left:12px}.role-group .person-card:last-child{border:0}
+/* Evidence indexes share the reading column; each collection keeps its own navigation. */
+.room:has(.story-index-row,.stage-body,.role-group,.reading-index,.topic-note) #pagehead{margin-bottom:20px}.room:has(.story-index-row,.stage-body,.role-group,.reading-index) #heading{font-family:'Songti SC',STSong,serif}.reading-switch,.trade-stages{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.reading-switch a,.trade-stages a{padding:6px 12px;text-decoration:none;border-radius:8px;border:1px solid var(--line);font-size:14px;color:var(--muted)}.reading-switch a[aria-current],.trade-stages a[aria-current]{border-color:var(--flow-line);background:var(--flow-bg);color:var(--flow-accent)}
+.story-index-row,.profile-line,.reading-row{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:16px 2px;margin:0}.story-index-row .byline,.profile-line .byline{font-size:12px;color:var(--muted)}.story-title,.reading-row{line-height:1.45;overflow-wrap:anywhere}.story-index-row .story-title,.profile-line .story-title,.reading-row{display:block;padding-right:26px;position:relative}.story-index-row .story-title:after,.profile-line .story-title:after,.reading-row:after{content:'›';position:absolute;right:5px;top:0;color:var(--flow-accent)}.story-index-row .story-title:hover,.profile-line .story-title:hover,.reading-row:hover{color:var(--flow-accent);text-decoration:underline}.story-index-row .story-extract{max-width:70ch}.reading-index h2,.route-options h2{font-size:15px;color:var(--muted);margin:24px 0 6px}.profile-line{padding:12px 0}.profile-line p{color:var(--muted);font-size:14px}.reading-row{font-size:16px;text-decoration:none}.reading-row:after{top:16px}
+.stage-filter{display:flex;gap:12px;align-items:center;margin:12px 0 22px;color:var(--muted);font-size:14px}.stage-filter select{min-width:0;max-width:76%;padding:7px 12px;border-radius:8px;color:var(--ink);border:1px solid var(--line);background:var(--card)}.stage-issue{background:transparent;border:0;border-left:2px solid var(--flow-line);border-radius:0;padding:2px 16px;margin:20px 0}.stage-issue p{max-width:66ch;color:var(--muted);font-size:14px}.stage-issue h3{font-size:18px}.stage-issue .link{font-size:13px}.law-reference{margin:18px 0;padding:12px 14px;border-radius:10px;border:1px solid var(--line)}.law-reference>summary{color:var(--flow-accent)}.law-reference>summary:after,.case-scope>summary:after{content:' ＋'}.law-reference[open]>summary:after,.case-scope[open]>summary:after{content:' −'}
+.topic-note.focused{border-color:var(--line);border-top:3px solid var(--flow-line);border-radius:3px 3px 14px 14px;padding:clamp(16px,2.5vw,28px)}.topic-note.focused>h3{font-family:'Songti SC',STSong,serif;font-size:clamp(21px,2.6vw,30px);margin:7px 0 14px}.topic-note.focused .read-field{max-width:68ch;margin:14px 0}.topic-note.focused .quote-source{color:var(--muted)}.mode-title{display:block;color:var(--flow-muted);margin:0 0 3px}.flow-atlas[data-mode=business]{--flow-line:#9b7b52;--flow-accent:#e3c29b;--flow-bg:#322b22}.flow-atlas[data-mode=career]{--flow-line:#5e8098;--flow-accent:#a7d2ec;--flow-bg:#232e37}.flow-detail>.return-chat:last-child{margin-top:10px}.role-group>summary,.reading-row{min-height:40px}.role-group[open]>summary{color:var(--flow-accent)}.stage-body>.muted{padding:12px 0}
+@media(max-width:760px){.flow-atlas[data-mode=business]{--flow-line:#a78868;--flow-accent:#805525;--flow-bg:#f7efe4}.flow-atlas[data-mode=career]{--flow-line:#88a5ba;--flow-accent:#365f7b;--flow-bg:#e9f1f7}.reading-switch a,.trade-stages a{font-size:13px}.story-index-row{padding:12px 0}.room:has(.story-index-row,.stage-body,.role-group,.reading-index,.topic-note) #pagehead{margin-bottom:12px}.stage-filter{margin:10px 0 16px}}
+
+#reading-industry{color:var(--flow-muted);font-size:13px;letter-spacing:.04em;margin:0 0 5px}
+.atlas-head h2{text-wrap:balance}.room:has(.mode-title) #pagehead{display:none}.toplink+.taglink{margin-left:8px}
+.inline-review{display:grid;gap:4px;margin:8px 0;padding:8px 12px;border-left:3px solid #418267;background:#eff5f1;color:#244b3c;font-size:.9rem;white-space:normal}.inline-review a{width:fit-content}.pitfalls{margin:12px 0 16px;border-left:3px solid #9a6731;padding:4px 0 4px 12px;color:var(--ink)}.pitfalls>h3,.pitfalls>h4{font-size:15px;margin:2px 0 6px}.pitfall-item{padding:3px 0;overflow-wrap:anywhere}.pitfall-item summary{cursor:pointer;font-size:14px;line-height:1.55}.pitfall-item[open]{padding-bottom:10px}.pitfall-item .read-field{margin:8px 0}.pitfall-mark{color:#70491d;font-size:11px;grid-column:2;line-height:1.15}.flow-stop:has(.pitfall-mark){flex-wrap:wrap}.pitfall-item blockquote{margin:8px 0;padding:4px 10px;border-left:2px solid var(--line)}#industry-folder:not([hidden]){display:flex;align-items:center;gap:10px;margin:12px 0 18px;color:var(--muted);font-size:13px}#industry-select{min-width:0;max-width:75%;padding:6px 10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;font:inherit}@media(min-width:761px){.app{grid-template-columns:clamp(190px,19vw,270px) minmax(0,1fr)}.rail{display:none}}#openTools{display:none}.turn-more-links{display:flex;flex-wrap:wrap;gap:5px 14px;margin:9px 0}.turn-more-links a{font-size:14px;color:var(--accent)}.avatar::after,.heroavatar::after{content:'渡';color:#fff;font-weight:650;font-size:1.45rem;display:grid;place-items:center;height:100%}.heroavatar::after{font-size:2.4rem}</style></head><body><div class="app">
+<aside class="rail" aria-label="应用导航"><a class="monogram" href="#home" title="渡口首页">渡</a><nav id="railnav" class="railnav" aria-label="专题快捷入口"></nav><button class="iconbutton bottom" data-setup aria-label="连接看山工作台" title="连接看山工作台" data-icon="plug"></button></aside>
+<button class="scrim" id="scrim" aria-label="关闭项目目录" tabindex="-1"></button>
+<aside class="sidebar" id="sidebar" aria-label="项目目录"><div class="sidetop"><strong>渡口</strong><div class="side-actions"><button class="iconbutton" id="reset" aria-label="新项目" title="新项目" data-icon="new"></button><button class="mobile-only iconbutton" id="closeDrawer" aria-label="关闭目录" data-icon="close"></button></div></div>
+<label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="搜索项目结论" placeholder="搜索项目结论"></label>
+<details id="outline" open><summary>项目结构树</summary><nav id="tree" aria-label="项目结构树"></nav></details><div class="settings"><details id="setup"><summary>连接看山工作台</summary><p class="side-help">发送消息后，把连接指令粘贴到本机看山的新任务中。任务结束后可用同一指令接续。</p><button id="copy" class="aux">复制连接指令</button><details><summary>查看指令</summary><pre id="command"></pre></details></details><details><summary>切换项目</summary><select id="projects" aria-label="本机已打开的项目"></select></details></div></aside>
+<main class="room" id="room"><header class="roomhead"><button class="mobile-only iconbutton" id="menu" data-icon="menu" aria-label="打开项目目录" aria-controls="sidebar" aria-expanded="false"></button><a class="identity" href="#home" title="返回主对话"><span class="avatar" role="img" aria-label="渡口标识"></span><b>刘看山</b></a><button class="utility" data-setup aria-label="连接看山工作台" title="连接看山工作台"><i data-icon="plug"></i><span>连接工作台</span></button></header>
+<section class="stream" id="stream" aria-label="对话与结论"><div class="inner"><label id="industry-folder" hidden><span>当前行业</span><select id="industry-select" aria-label="切换行业"></select></label><div id="pagehead"><span class="heroavatar" role="img" aria-label="渡口标识"></span><div id="reading-industry" hidden></div><h1 id="heading">和刘看山聊聊</h1><p class="intro" id="intro"></p></div><div id="content"></div><div class="examples" id="examples"></div></div></section>
+<footer class="dock"><div class="dock-inner"><form class="composer" id="form"><label for="message" id="ask">发送消息</label><div class="compose-line"><button type="button" class="iconbutton" id="openTools" aria-label="项目工具" title="项目工具" data-icon="plus"></button><textarea id="message" maxlength="1300" rows="1" required></textarea><button class="iconbutton action" id="send" aria-label="发送" title="发送" disabled data-icon="up"></button></div><div class="formmeta"><small id="status" role="status"></small></div><p id="error" role="alert"></p></form><nav class="mobilebar" id="mobilenav" aria-label="底部导航"></nav></div></footer>
+</main></div>
+<script>
+const $=s=>document.querySelector(s)
+const pages={home:'主聊天',route:'我的路线',stories:'同行经历',rules:'法律与平台',buyers:'当地买家'}
+const hints={home:'你想看懂哪个行业，尝试哪门生意，或了解哪份工作？',route:'点开一个分支，看第一步和同行依据。',stories:'按交易环节看同行做过什么，哪些只是作者提醒。',rules:'选择交易步骤，查看要核对的法律和平台条款。',buyers:'从一个对象和一个问题开始。'}
+const keys=Object.keys(pages),topics=keys.slice(1),drafts=new Map(),retries=new Map()
+let code='',turns=[],stamp='',fetching=false,posting=false,ready=false,listening=false,active='',scrolled=''
+function node(tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+function button(label,fn,cls=''){const b=node('button',label,cls);b.type='button';b.onclick=fn;return b}
+function link(label,url,cls=''){const a=node('a',label,cls);a.href=url;return a}
+function details(label){const d=node('details');d.append(node('summary',label));return d}
+function field(parent,k,v){if(!v)return;const line=node('div','','field');line.append(node('b',k),node('span',v));parent.append(line)}
+function requestedCode(){const p=location.hash.slice(1).split('/');return p[0]==='p'&&/^[a-f0-9]{12}$/.test(p[1])?p[1]:''}
+let projectTurns=[],industryRoot=0,industryChoices=new Map(),editingKey=''
+function route(){
+ const parts=location.hash.slice(1).split('/').slice(requestedCode()?2:0)
+ const scope=/^i(\d+)$/.exec(parts[0]||'')
+ if(scope)parts.shift()
+ return {page:keys.includes(parts[0])?parts[0]:'home',id:parts[1]||'',root:scope?Number(scope[1]):0}
+}
+function addressedTurn(id){
+ const match=/^(?:(?:turn|plan|from)-(\d+)(?:-|$)|(\d+)-\d+$)/.exec(id)
+ return match?Number(match[1]||match[2]):0
+}
+function sectorHref(page,root){return '#p/'+code+'/i'+root+'/'+page}
+function href(page,id=''){
+ const scoped=industryChoices.size>1&&!addressedTurn(id)
+ return (scoped?sectorHref(page,industryRoot):'#p/'+code+'/'+page)+(id?'/'+id:'')
+}
+function industryStorageKey(){
+ return projectTurns.length&&industryRoot!==projectTurns[0].industryRoot?code+'.i'+industryRoot:code
+}
+function selectIndustryView(){
+ const r=route(),target=projectTurns.find(t=>t.id===addressedTurn(r.id))
+ industryChoices=new Map(projectTurns.filter(t=>t.industryName).map(t=>[t.industryRoot,t.industryName]))
+ industryRoot=target?.industryRoot||(industryChoices.has(r.root)?r.root:projectTurns.at(-1)?.industryRoot)||0
+ turns=industryChoices.size>1?projectTurns.filter(t=>t.industryRoot===industryRoot):projectTurns
+ const input=$('#message'),key=industryStorageKey()
+ if(key!==editingKey){
+  if(editingKey)drafts.set(editingKey,input.value)
+  editingKey=key;input.value=drafts.get(key)||'';fitMessage()
+ }
+ const box=$('#industry-folder'),select=$('#industry-select');box.hidden=industryChoices.size<2
+ if(!box.hidden){
+  select.replaceChildren(...Array.from(industryChoices,([root,name])=>{
+   const option=node('option',name);option.value=root;option.selected=root===industryRoot;return option
+  }))
+ }
+ for(const a of document.querySelectorAll('.identity,.monogram'))a.href=href('home')
+}
+function pick(){return sessionStorage.getItem('dukouChoice.'+industryStorageKey())||''}
+function savePick(name){sessionStorage.setItem('dukouChoice.'+industryStorageKey(),name);render()}
+function instruction(){return '为渡口项目 '+code+' 值守最多四轮。用 dukou-web 的 dukou_receive(code="'+code+'") 取件，按返回的 reply_contract 调用 dukou_search 和 dukou_reply。回传后继续取件，idle 即结束。'}
+function presentNote(n,t,i){
+ const view={...n.view,...t.display?.[i]}
+ if(n.topic==='stories'&&!view.stages&&n.case){
+  const parent=t.reply.notes.find(other=>other.topic==='route'&&other.story_title===n.title&&other.case?.ref===n.case.ref)
+  if(parent?.view?.stages)view.stages=parent.view.stages
+ }
+ // Reclassify only notes marked during a review of the archived material.
+ if(t.display?.[i]?.material===true)return {...n,t,i,view,id:t.id+'-'+i,topic:'buyers',kind:'行业资料',originalTopic:n.topic,originalKind:n.kind}
+ return {...n,t,i,view,id:t.id+'-'+i,topic:view.role==='supply'&&n.topic==='buyers'?'route':n.topic}
+}
+function allNotes(){return turns.flatMap(t=>(t.reply?.notes||[]).map((n,i)=>presentNote(n,t,i)))}
+function source(t,ref){return t.sources.filter(s=>s.ref===ref)}
+async function api(path,data){const r=await fetch(path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const v=await r.json();if(!r.ok)throw Error(v.error||'本地连接失败');return v}
+function readTurn(t){
+ if(t.page){let reply=null;try{reply=JSON.parse(t.answer)}catch{}return {...t,text:t.question,reply}}
+ const m=/^【渡口·(我的路线|起点匹配|同行经历|法律与平台|当地买家)】\n/.exec(t.question)
+ return {...t,legacy:true,page:(m?.[1]==='当地买家'?'buyers':m?.[1]==='法律与平台'?'rules':topics.find(k=>pages[k]===m?.[1]))||'route',text:m?t.question.slice(m[0].length):t.question,match:m?.[1]==='起点匹配'}
+}
+function renderRefs(parent,refs){for(const r of refs){try{const u=new URL(r.Url);if(u.protocol!=='https:'||!/(^|\.)zhihu\.com$/.test(u.hostname))continue;const a=node('a',(r.ref?'原帖 '+r.ref+' · ':'')+r.AuthorName+' · '+r.Title);a.href=u.href;a.target='_blank';a.rel='noreferrer';parent.append(a)}catch{}}}
+function readOptions(text){const list=[];let item=null;for(let line of text.split('\n')){
+ line=line.trim().replace(/\*\*/g,'').replace(/^[\s#\-•\d.、)）]+/,'')
+ const m=/^(方向|依据|取舍|待确认|先试)[：:]\s*(.+)$/.exec(line)
+ if(!m)continue;if(m[1]==='方向'){item={方向:m[2]};list.push(item)}else if(item)item[m[1]]=m[2]
+ }return list.filter(o=>o.依据&&o.先试)}
+function renderMatch(box,t){
+ let reply
+ try{reply=JSON.parse(t.answer)}catch{}
+ if(!reply||typeof reply!=='object'){box.append(node('p','这轮回复没有可核对的案例卡，请重新匹配。'));return}
+ if(!Array.isArray(reply.cards)){
+   const heading=reply.unavailable?'知乎搜索未完成':reply.gap?'暂时没有足够贴近的经历':'还需要一点线索'
+   box.append(node('h3',heading),node('p',[reply.unavailable,reply.gap,reply.question].filter(Boolean).join('\n')));return
+ }
+ for(const o of reply.cards){
+   const src=t.sources.find(r=>r.ref===o.ref)
+   if(!src){box.append(node('p','该方向缺少本轮原帖，暂不展示。'));continue}
+   const card=node('section','','panel')
+   card.append(node('h3',o.direction))
+   field(card,'对方起点',o.start);field(card,'后来怎么走',o.path);field(card,'结果',o.outcome);field(card,'遇到的坑',o.pitfall)
+   const source=node('div','','refs');source.append(node('p','“'+o.quote+'”','context'));renderRefs(source,[src]);card.append(source)
+   field(card,'为何适合你',o.fit);field(card,'哪里不同',o.gap);field(card,'先试一步',o.trial)
+   card.append(button(pick()===o.direction?'当前探索的方向':'先探索这个方向',()=>savePick(o.direction)));box.append(card)
+ }
+}
+function entry(t,choices=false){const box=node('article','','entry');box.append(node('div',t.text,'context'))
+ if(!t.answer){box.append(node('p',t.query?'已检索知乎，正在核对相似经历…':t.working?'看山正在处理你的情况…':'已保存，等待看山接单。','waiting'));return box}
+ if(t.match){if(t.query)box.append(node('small','知乎检索 · '+t.query));renderMatch(box,t);return box}
+ const opts=choices?readOptions(t.answer):[]
+ if(opts.length){for(const o of opts){const card=node('section','','panel');card.append(node('h3',o.方向));for(const k of ['依据','取舍','待确认','先试'])if(o[k])field(card,k,o[k]);card.append(button(pick()===o.方向?'当前探索的方向':'先探索这个方向',()=>savePick(o.方向),pick()===o.方向?'selected':''));box.append(card)}}
+ else box.append(node('p',t.answer.replace(/\[ref_(\d+)\]/g,'[$1]'),'body'))
+ if(t.query)box.append(node('small','检索词 · '+t.query))
+ const refs=node('div','','refs');renderRefs(refs,t.sources);box.append(refs);return box}
+function showCountCheck(box,t,answer){
+ const original=turns.filter(x=>x.id<=t.id).map(x=>x.text).reverse().find(q=>/两三家工厂|[23两三]家工厂/.test(q))
+ if(original?.includes('两三家工厂')&&/(?:这三家|三家里|三家工厂)/.test(answer.replaceAll('两三家','')))
+  box.append(node('p','原话核对：你说的是“两三家工厂”。回复中的“三家”应按这个范围理解。','context'))
+}
+const iconPaths={
+ home:'M20.5 11.5c0 4.8-4 8-8.7 8-1.4 0-2.6-.2-3.7-.7L3 20l1.4-4a7.2 7.2 0 0 1-1.1-4.1c0-4.7 3.8-8 8.6-8s8.6 3.1 8.6 7.6Z',
+ route:'M5 18.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm14-10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7 16.5h7a3 3 0 0 0 0-6h-3a2.5 2.5 0 0 1 0-5h6',
+ stories:'M3.5 5.5c3-1.6 6-1.6 8.5.4 2.5-2 5.5-2 8.5-.4v13c-3-1.4-6-1.3-8.5.6-2.5-1.9-5.5-2-8.5-.6Zm8.5.4v13',
+ rules:'M6 3.5h9l4 4v13H6Zm9 0v4h4M9 12h7M9 15.5h5',buyers:'M8.5 11a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Zm-6 8.5c.2-3.3 2.5-5.3 6-5.3s5.7 2 6 5.3M16 5a3 3 0 0 1 0 6M17.5 14.5c2.4.4 3.6 2.2 3.9 4.6',
+ new:'M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M10 14l1-3L18.5 3.5l2 2L13 13z',
+ search:'M16.3 16.3 21 21M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 0 1 15 0Z',
+ plug:'M10 13.8 14 10M8.5 15.5l-1 1a3.4 3.4 0 0 1-4.8-4.8l4.1-4.1a3.4 3.4 0 0 1 4.8 0m.8 8.8a3.4 3.4 0 0 0 4.8 0l4.1-4.1a3.4 3.4 0 0 0-4.8-4.8l-1 1',
+ plus:'M12 5v14M5 12h14',up:'M12 19V5m-6 6 6-6 6 6',close:'M6 6l12 12M18 6 6 18',menu:'M4 8h16M4 16h16'
+}
+function icon(key){const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ic');s.setAttribute('aria-hidden','true');path.setAttribute('d',iconPaths[key]);s.append(path);return s}
+function navButtons(parent,mobile){const labels={home:'主聊天',route:'路线',stories:'经历',rules:'规则',buyers:'买家'};for(const k of keys){const a=link('',href(k),'navitem');a.dataset.page=k;a.title=pages[k];a.setAttribute('aria-label',pages[k]);a.append(icon(k));if(mobile)a.append(node('span',labels[k]));parent.append(a)}}
+function syncNav(page){for(const a of document.querySelectorAll('.navitem')){a.href=href(a.dataset.page);if(a.dataset.page===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+const narrow=matchMedia('(max-width:760px)')
+function drawer(open,restore=true){const show=open&&narrow.matches;document.body.classList.toggle('drawer-open',show);$('#menu').setAttribute('aria-expanded',String(show));$('#sidebar').inert=narrow.matches&&!show;$('#room').inert=show;if(show){$('#outline').open=true;$('#closeDrawer').focus()}else if(restore&&narrow.matches)$('#menu').focus()}
+function openSetup(){drawer(true,false);$('#setup').open=true;$('#setup').scrollIntoView({block:'nearest'});$('#copy').focus()}
+function filterTree(){const q=$('#search').value.trim().toLowerCase();for(const row of document.querySelectorAll('#tree>ul>li')){const a=row.querySelector('.branch'),branch=a.textContent.toLowerCase().includes(q);let shown=false;for(const l of row.querySelectorAll('.tree-list>li')){l.hidden=!!q&&!branch&&!l.textContent.toLowerCase().includes(q);if(!l.hidden)shown=true}row.hidden=!!q&&!branch&&!shown;const sub=row.querySelector('ul');if(sub)sub.hidden=!q&&a.dataset.page!==route().page}}
+function fitMessage(){const t=$('#message');t.style.height='38px';t.style.height=Math.min(108,Math.max(38,t.scrollHeight))+'px'}
+function askInHome(question,turnId){
+ return button('带回主聊天 ↗',()=>{
+  const input=$('#message')
+  if(!input.value.trim())input.value=question
+  location.hash=href('home',turnId?'turn-'+turnId:'')
+  addEventListener('hashchange',()=>{fitMessage();updateSend();input.focus()},{once:true})
+ },'return-chat')
+}
+function actionRow(n,focused,prompt){
+ const row=node('div','','topic-actions')
+ if(!focused)row.append(link('查看条目',href(n.topic,n.id),'link'))
+ row.append(button('带回主聊天 ↗',()=>{
+  const input=$('#message'),lead='关于「'+n.title+'」，'
+  const original=input.value
+  if(!original.trim())input.value=lead+prompt
+  else if(!original.startsWith(lead)&&lead.length+original.length<=input.maxLength)input.value=lead+original
+  location.hash=href('home','turn-'+n.t.id)
+  addEventListener('hashchange',()=>{fitMessage();updateSend();input.focus()},{once:true})
+ },'return-chat'))
+ return row
+}
+function noteOrigin(n){
+ const d=details('查看原问题与对话')
+ d.append(node('blockquote',n.anchor),link('回到这轮对话',href('home','turn-'+n.t.id),'link'))
+ return d
+}
+function appendReviewLink(row,r){
+  if(typeof r.title==='string'&&r.title){
+   let url
+   try{url=new URL(r.url)}catch{}
+   const trusted=url?.protocol==='https:'&&!url.username&&!url.password&&!url.port&&officialReviewHosts.has(url.hostname)
+   if(trusted){
+    const ref=link(r.title+' ↗',url.href,'link')
+    ref.target='_blank';ref.rel='noreferrer';row.append(ref)
+   }else row.append(node('p',r.title,'byline'))
+  }
+}
+function annotatedAnswer(answer,t){
+ const block=node('div','','answer')
+ const reviews=(t.display?.reviewNotes||[]).filter(r=>r.inlineAnchor&&answer.includes(r.inlineAnchor))
+ if(!reviews.length){block.textContent=answer;return block}
+ let cursor=0
+ const endings=new Map()
+ for(const r of reviews){
+  const start=answer.indexOf(r.inlineAnchor)+r.inlineAnchor.length
+  const end=answer.slice(start).search(/[。！？；\n]/)
+  const offset=end<0?answer.length:start+end+1
+  if(!endings.has(offset))endings.set(offset,[])
+  endings.get(offset).push(r)
+ }
+ for(const offset of [...endings.keys()].sort((a,b)=>a-b)){
+  block.append(document.createTextNode(answer.slice(cursor,offset)))
+  for(const r of endings.get(offset)){
+   const note=node('aside','','inline-review')
+   note.append(node('b',r.inlineLabel||'资料复核'),node('span',r.body))
+   appendReviewLink(note,r);block.append(note)
+  }
+  cursor=offset
+ }
+ block.append(document.createTextNode(answer.slice(cursor)))
+ return block
+}
+function appendReview(parent,t,noteIndex){
+ const rows=t.display?.reviewNotes
+ if(!Array.isArray(rows))return
+ const selected=rows.filter(r=>r&&typeof r.claim==='string'&&typeof r.body==='string'&&(noteIndex===undefined||noteIndex===r.noteIndex))
+ if(!selected.length)return
+ const panel=details('资料复核 · '+selected.length+' 项')
+ panel.className='review-notes'
+ panel.append(node('p','回答完成后补充的核查记录。','byline'))
+ for(const r of selected){
+  const row=node('section','','read-field')
+  row.append(node('h4',r.claim),node('p',r.body))
+  if(typeof r.checked==='string')row.append(node('small','核查日期 · '+r.checked,'byline'))
+  appendReviewLink(row,r)
+  panel.append(row)
+ }
+ parent.append(panel)
+}
+const officialReviewHosts=new Set(['static.cninfo.com.cn','www.contextworld.com','www.starbucks.com.cn','www.ks.gov.cn','www.tms-e.co.jp','www.telecom-anime.com','www.chinafilm.gov.cn','www.sgsgroup.com.cn','www.aboutwayfair.com','disc.static.szse.cn','www.xa-blt.com','investor.lkcoffee.com','investor.starbucks.com','fgw.sz.gov.cn','www.kings3d.com'])
+function sectionText(card,label,value){
+ if(!value)return
+ const group=node('div','','read-field')
+ group.append(node('h4',label),node('p',value));card.append(group)
+}
+function caseSource(n){
+ const refs=node('div','','refs')
+ if(n.case)renderRefs(refs,source(n.t,n.case.ref))
+ return refs
+}
+const ruleTypes={
+ '流程待核':{name:'业务流程',source:'核对本项目的操作文件、合同或实际验收记录。',question:'这个环节由谁确认，可以对照哪份文件或实际记录？'},
+ '法律待核':{name:'法律与监管',source:'按业务发生地、产品或活动类型，查主管部门公布的现行条文及适用范围。',question:'要判断这项要求是否适用，还缺哪些条件？应核对哪份官方文件和哪个版本？'},
+ '平台待核':{name:'平台规则',source:'按平台、站点和业务类别查官方规则中心，核对适用对象和生效日期。',question:'针对这条平台问题，应查哪个站点和类别？请说明对应条款和生效日期。'}
+}
+function noteRoles(card,n){
+ const roles=Array.isArray(n.view.roles)?n.view.roles.filter(r=>typeof r==='string'&&r.trim()):[]
+ if(!roles.length)return
+ const field=node('div','','read-field'),items=node('div','','role-links')
+ field.append(node('h4','相关角色'))
+ const people=roleDirectory(n.t)
+ for(const role of [...new Set(roles)]){
+  const name=role.replace(/[（(].+[）)]$/,'').trim()
+  if(people.has(name))items.append(link(role,href('buyers','from-'+n.t.id+'-person-'+stageKey(name)),'taglink'))
+  else items.append(node('span',role))
+ }
+ field.append(items);card.append(field)
+}
+function noteCitation(n){
+ const cited=n.source||n.case
+ if(!cited?.quote)return null
+ const refs=source(n.t,cited.ref)
+ if(!refs.length)return null
+ const box=node('div','','quote-source'),links=node('div','','refs')
+ box.append(node('small','原帖引文','byline'),node('blockquote',cited.quote))
+ renderRefs(links,refs);box.append(links)
+ return box
+}
+function ruleCard(n,focused,card){
+ const type=ruleTypes[n.kind]||{name:n.kind,source:'查看对应业务的原始文件或实际记录。',question:'这一项有哪些适用条件和原始记录可以核对？'}
+ const refund=n.kind!=='流程待核'&&(/退货|退换|退款/.test(n.title+' '+n.anchor)||(/当地法律/.test(n.anchor)&&/退货条款和当地法律/.test(n.t.text)))
+ card.append(node('small',n.kind,'kind'),node('h3',n.view.issue||n.title))
+ sectionText(card,'待核事项',n.body)
+ noteRoles(card,n)
+ const cited=noteCitation(n)
+ if(cited)card.append(cited)
+ else card.append(node('p','本条没有附原文引文。','byline'))
+ if(refund)sectionText(card,'适用条件',n.kind==='法律待核'?'销售国家或地区、购买用途和退货发生的环节。':'成交平台、站点和商品类别。')
+ sectionText(card,'下一步核对',type.source)
+ if(isReturnIssue(n)){
+  const stage=stagesOf(n).find(s=>s==='after')||stagesOf(n).find(s=>s==='sale')
+  card.append(returnLawAtStage(stage))
+ }
+ card.append(noteOrigin(n),actionRow(n,focused,type.question))
+}
+function noteCard(n,focused){
+ const card=node('article','','note topic-note '+n.topic+(focused?' focused':''))
+ card.id='note-'+n.id
+ let sourceDetail
+ if(n.topic!=='rules'&&n.kind!=='行业资料'&&n.source?.quote&&source(n.t,n.source.ref).length){
+  const d=details('查看资料原文'),refs=node('div','','refs')
+  renderRefs(refs,source(n.t,n.source.ref));d.append(node('blockquote',n.source.quote),refs);sourceDetail=d
+ }
+ if(n.view.role==='supply'){
+  card.append(node('small','供货准备','kind'),node('h3',shortTitle(n)))
+  sectionText(card,'需要向工厂核实',n.body);showCountCheck(card,n.t,n.title+n.body)
+  if(sourceDetail)card.append(sourceDetail);card.append(noteOrigin(n),actionRow(n,focused,'先向工厂核实哪个条件？'));return card
+ }
+ if(n.topic==='rules'){
+  const stages=node('nav','','rule-jumps');for(const s of stagesOf(n))stages.append(link(stageNames[s],href('rules','stage-'+s),'link'))
+  card.append(stages);ruleCard(n,focused,card);return card}
+ card.append(node('small',n.kind,'kind'),node('h3',n.title))
+ if(n.topic==='route'){
+  sectionText(card,'你提到的条件',n.anchor)
+  sectionText(card,'可以怎样起步',n.body)
+  showCountCheck(card,n.t,n.title+n.body)
+  sectionText(card,'哪些条件和案例不同',n.case?.gap)
+  const d=details('查看这条路线的案例依据')
+  if(n.case){sectionText(d,n.case.voice,n.case.action);sectionText(d,'原帖交代的结果',n.case.result);d.append(node('blockquote','“'+n.case.quote+'”'),caseSource(n))}
+  card.append(d,noteOrigin(n))
+  const row=actionRow(n,focused,'根据这条路线和我的现实条件，第一步能怎样低成本试一次？该观察什么结果？','细化第一步')
+  row.prepend(button(pick()===n.title?'取消当前方向':'选为探索方向',()=>savePick(pick()===n.title?'':n.title),'aux'));card.append(row)
+  for(const other of relatedNotes(n,'stories'))card.append(link('读同行经历 · '+shortTitle(other),href('stories',other.id),'taglink'))
+ }else if(n.topic==='stories'){
+  lessonDetail(card,n)
+  for(const other of relatedNotes(n,'route'))card.append(link('相关路线 · '+shortTitle(other),href('route',other.id),'taglink'))
+  if(n.case){
+   const src=source(n.t,n.case.ref)[0]
+   if(src)card.append(node('p','知乎作者 · '+src.AuthorName,'byline'))
+   sectionText(card,n.kind==='一般建议'?'作者的建议':'当事人做了什么',n.case.action)
+   sectionText(card,'原帖交代的结果',n.case.result)
+   if(n.case.gap){const limits=details('适用范围与资料缺口');limits.className='case-scope';limits.append(node('p',n.case.gap));card.append(limits)}
+   noteRoles(card,n)
+   const cited=noteCitation(n);if(cited)card.append(cited)
+  }
+  const d=details('查看看山整理');d.append(node('p',n.body));card.append(d,noteOrigin(n),actionRow(n,focused,'这则材料能说明哪一步，还有什么只能向当事人或另一方核实？'))
+ }else if(n.kind==='行业资料'){
+  if(n.originalKind)card.append(node('small','原归档 · '+n.originalKind,'byline'))
+  sectionText(card,'资料摘要',n.body)
+  noteRoles(card,n)
+  const cited=noteCitation(n);if(cited)card.append(cited)
+  card.append(noteOrigin(n),actionRow(n,focused,'这条资料的时间、地区、样本和指标口径是什么？现有出处能支持哪些结论？'))
+ }else if(industryProject||plans.some(p=>p.t.reply?.exploration)){
+  sectionText(card,'职责或待验证的线索',n.body);sectionText(card,'可以向对方确认',n.view.question);sectionText(card,'需要观察什么',n.view.signal)
+  if(n.case)card.append(caseSource(n))
+  card.append(noteOrigin(n),actionRow(n,focused,'这个角色和谁交接，可以向谁核实？'))
+ }else{
+  sectionText(card,'这条想法从哪里来',n.anchor)
+  sectionText(card,n.kind==='买家假设'?'准备验证的想法':'建议的验证方法',n.body)
+  showCountCheck(card,n.t,n.title+n.body)
+  if(n.case){const d=details('查看引用依据');d.append(node('blockquote',n.case.quote),caseSource(n));card.append(d)}
+  card.append(noteOrigin(n),actionRow(n,focused,'帮我把这条想法变成一句可以直接问买家的问题，再说明听到什么回答值得继续跟进。','准备一个买家问题'))
+ }
+ if(sourceDetail)card.insertBefore(sourceDetail,card.querySelector('.topic-actions'))
+ return card
+}
+const topicEmpty={route:'你可以先说说自己的经验、能联系的资源和不想承担的成本。看山会从相近案例里整理可尝试的路线。',stories:'告诉看山你想找哪种起点或做法。找到合适的原帖后，这里会列出作者、原话和适用差异。',buyers:'说说你打算接触哪类买家，以及眼下最想弄清什么。这里会保留可验证的想法和下一次提问。'}
+const purposeLabels={learn:'了解行业',business:'尝试做生意',career:'探索入行'}
+const previousStages={supply:'选品供货',sale:'报价成交',ship:'出货交付',after:'退货售后'}
+let stageNames={},plans=[],industryProject=false
+function planOf(t){
+ const plan=t.reply?.exploration||t.display?.exploration
+ return plan&&Object.hasOwn(purposeLabels,plan.mode)&&typeof plan.goal==='string'&&typeof plan.industry==='string'&&
+  projectTurns.some(turn=>turn.id<=t.id&&turn.text.includes(plan.goal))&&Array.isArray(plan.steps)&&plan.steps.length&&plan.steps.every(s=>s&&typeof s.name==='string'&&typeof s.question==='string')?plan:null
+}
+function stageKey(name){
+ if(Object.hasOwn(previousStages,name))return name
+ return 'x'+Array.from(name,ch=>ch.codePointAt(0).toString(16)).join('_')
+}
+function planAt(turnId){
+ return plans.filter(p=>p.t.id<=turnId).at(-1)
+}
+function setIndustryView(){
+ plans=turns.map(t=>({t,plan:planOf(t)})).filter(p=>p.plan)
+ const legacy=!industryProject&&turns.length>0&&(!plans.length||plans[0].t.display?.exploration||turns[0].id<plans[0].t.id)
+ stageNames=legacy?{...previousStages}:{}
+ for(const {plan,t} of plans.filter(p=>p.t.reply?.exploration))for(const s of plan.steps)stageNames[stageKey(s.name)]=previousStages[s.name]||s.name
+ for(const n of allNotes())for(const name of (Array.isArray(n.view.stages)?n.view.stages:[])){
+  if(typeof name==='string'&&name.trim()&&name.length<=18)stageNames[stageKey(name)]=previousStages[name]||name
+ }
+ stageNames.unknown='待定位'
+ const broaden=industryProject||plans.some(p=>p.t.reply?.exploration)||!turns.length
+ pages.route=plans.at(-1)?.plan.mode==='learn'?'行业运作图':'我的路线'
+ pages.buyers=broaden?(allNotes().some(n=>n.kind==='行业资料')?'行业角色与资料':'行业角色'):'当地买家'
+ pages.rules=broaden?'规则与要求':'法律与平台'
+ for(const a of document.querySelectorAll('.navitem')){
+  a.title=pages[a.dataset.page];a.setAttribute('aria-label',a.title)
+  if(a.dataset.page==='route'&&a.querySelector('span'))a.querySelector('span').textContent=pages.route==='行业运作图'?'行业图':'路线'
+  if(a.dataset.page==='buyers'&&a.querySelector('span'))a.querySelector('span').textContent=broaden?'角色':'买家'
+ }
+ return broaden
+}
+const atlasSelection=new Map()
+function pitfallRecords(t){
+ const records=[...(t.display?.pitfalls||[])]
+ for(const [i,raw] of (t.reply?.notes||[]).entries()){
+  const n=presentNote(raw,t,i),v=n.view
+  if(n.topic!=='stories'||!n.case||!v.lesson||!v.lessonQuote||!v.lessonStage)continue
+  const advice=v.lessonType==='作者的提醒'
+  records.push({stage:v.lessonStage,ref:n.case.ref,voice:t.display?.[i]?.lessonVoice||(advice?'作者提醒':n.kind),quote:v.lessonQuote,
+   title:v.lessonTitle||v.lesson,body:v.lessonTitle?v.lesson:'',result:v.lessonResult||(advice?'原帖的这段提醒没有报告实际结果。':n.case.result),
+   check:v.lessonCheck||v.lessonContext||n.case.gap,noteId:n.id})
+ }
+ return records.filter(r=>r.stage&&r.ref&&r.quote&&r.title&&source(t,r.ref).length).map(r=>({...r,turn:t}))
+}
+function pitfallPanel(container,rows,heading,empty){
+ if(!rows.length){if(empty)container.append(node('p',empty,'byline'));return}
+ const panel=node('section','','pitfalls')
+ panel.append(node(container.classList.contains('flow-detail')?'h4':'h3',heading+' · '+rows.length))
+ for(const r of rows){
+  const d=details(r.title);d.className='pitfall-item'
+  d.querySelector('summary').append(node('small',' · '+(previousStages[r.stage]||r.stage)+' · '+r.voice,'byline'))
+  const origin=planAt(r.turn.id)?.plan.industry||''
+  d.append(node('small',[origin,previousStages[r.stage]||r.stage,r.voice].filter(Boolean).join(' · '),'byline'))
+  if(r.body)d.append(node('p',r.body))
+  if(r.result)sectionText(d,'结果与缺口',r.result)
+  if(r.check)sectionText(d,'可以核对',r.check)
+  d.append(node('blockquote',r.quote))
+  const refs=node('div','','refs');renderRefs(refs,source(r.turn,r.ref));d.append(refs)
+  if(r.noteId)d.append(link('看这条经历',href('stories',r.noteId),'link'))
+  panel.append(d)
+ }
+ container.append(panel)
+}
+function interactiveAtlas(atlas,plan,t,related){
+ atlas.classList.add('flow-atlas');atlas.dataset.mode=plan.mode
+ const layout=node('div','','flow-layout'),list=node('ol','','atlas-steps flow-stops'),panel=node('section','','flow-detail')
+ const pitfalls=pitfallRecords(t)
+ const key=code+'/'+t.id,controls=[]
+ panel.id='flow-detail-'+t.id
+ function selectStep(index){
+  const step=plan.steps[index],label=previousStages[step.name]||step.name
+  atlasSelection.set(key,index)
+  controls.forEach((control,i)=>control.setAttribute('aria-pressed',String(i===index)))
+  panel.replaceChildren();panel.setAttribute('aria-labelledby','flow-title-'+t.id)
+  const title=node('h3',label);title.id='flow-title-'+t.id
+  panel.append(node('small','环节 '+(index+1)+' / '+plan.steps.length,'flow-index'),title)
+  panel.append(node('p',step.handoff||step.question,'handoff'))
+  const roles=Array.isArray(step.roles)?step.roles:[]
+  if(roles.length){
+   const row=node('div','','flow-roles');row.append(node('h4','参与角色'))
+   for(const role of roles)row.append(link(role,href('buyers','from-'+t.id+'-person-'+stageKey(role)),'taglink'))
+   panel.append(row)
+  }
+  pitfallPanel(panel,pitfalls.filter(r=>r.stage===step.name),'本环节踩坑点','这个环节还没有可对照原帖的踩坑记录。')
+  const items=related.filter(n=>stagesOf(n).includes(stageKey(step.name))||n.view.atlasSteps?.includes(step.name))
+  if(items.length){
+   const evidence=details('相关资料 · '+items.length);evidence.className='flow-sources'
+   for(const item of items)evidence.append(link(shortTitle(item),href(item.topic,item.id),'link'))
+   panel.append(evidence)
+  }
+  const ask=askInHome('关于'+plan.industry+'的「'+label+'」，'+step.question,t.id)
+  ask.textContent='去主聊天追问 ↗';if(step.handoff)panel.append(node('p',step.question,'stage-question'));panel.append(ask)
+ }
+ plan.steps.forEach((step,index)=>{
+  const li=node('li'),toggle=button('',()=>selectStep(index),'flow-stop');toggle.setAttribute('aria-controls',panel.id)
+  toggle.append(node('span',String(index+1).padStart(2,'0'),'flow-number'),node('b',previousStages[step.name]||step.name))
+  if(pitfalls.some(r=>r.stage===step.name))toggle.append(node('small','有踩坑记录','pitfall-mark'))
+  controls.push(toggle);li.append(toggle);list.append(li)
+ })
+ layout.append(list,panel);atlas.append(layout);selectStep(Math.min(atlasSelection.get(key)||0,plan.steps.length-1))
+}
+
+function projectAtlas(container,turnFilter){
+ const choices=turnFilter?plans.filter(p=>p.t.id<=turnFilter.id).slice(-1):plans
+ if(!choices.length)return
+ const chosen=choices.find(p=>'plan-'+p.t.id===route().id)||choices.at(-1)
+ const {plan,t}=chosen,atlas=node('section','','industry-atlas')
+ const head=node('div','','atlas-head')
+ head.append(node('h2',plan.industry),link('回看原问题 ↗',href('home','turn-'+t.id),'link'));if(t.display?.exploration)head.append(node('small','示例梳理'))
+ if(plan.mode!=='learn')atlas.append(node('small',purposeLabels[plan.mode],'mode-title'))
+ atlas.append(head)
+ if(choices.length>1){
+  const switcher=node('select');switcher.setAttribute('aria-label','切换路线图')
+  for(const p of choices){const o=node('option',purposeLabels[p.plan.mode]+' · '+p.plan.goal);o.value=p.t.id;o.selected=p===chosen;switcher.append(o)}
+  switcher.onchange=()=>{location.hash=href('route','plan-'+switcher.value)};atlas.append(switcher)
+ }
+ const related=allNotes().filter(n=>planAt(n.t.id)?.plan.industry===plan.industry&&(!turnFilter||n.t.id===turnFilter.id))
+ interactiveAtlas(atlas,plan,t,related);container.append(atlas)
+}
+function roleDirectory(batch){
+ const people=new Map()
+ for(const {plan,t} of plans){
+  if(batch&&batch.id!==t.id)continue
+  for(const step of plan.steps){
+   for(const name of Array.isArray(step.roles)?step.roles:[]){
+    if(typeof name!=='string'||!name.trim())continue
+    if(!people.has(name))people.set(name,[])
+    people.get(name).push({step,turn:t,task:step.name})
+   }
+  }
+ }
+ for(const n of allNotes()){
+  if(batch&&n.t.id!==batch.id)continue
+  for(const text of Array.isArray(n.view.roles)?n.view.roles:[]){
+   if(typeof text!=='string'||!text.trim())continue
+   const match=/^([^（(]+)[（(](.+)[）)]$/.exec(text)
+   const name=(match?match[1]:text).trim()
+   if(!people.has(name))people.set(name,[])
+   people.get(name).push({task:match?.[2]||'',n})
+  }
+ }
+ return people
+}
+function roleEntries(container,batch){
+ const people=roleDirectory(batch),groups=new Map()
+ if(!people.size)return
+ const id=stageId(),selected=id.startsWith('person-')?id:''
+ if(selected)container.append(link(batch?'‹ 本轮行业角色':'‹ 全部行业角色',href('buyers',batch?'from-'+batch.id:''),'toplink'))
+ for(const [name,mentions] of people){
+  const key='person-'+stageKey(name)
+  if(selected&&key!==selected)continue
+  const card=node('details','','person-card');card.open=!!selected
+  const summary=node('summary'),task=mentions.find(m=>m.task)?.task
+  summary.append(node('b',name),node('span',task||mentions[0].n.view.stages?.[0]||'查看相关资料'));card.append(summary)
+  const multiIndustry=!batch&&new Set(mentions.map(m=>planAt(m.turn?.id||m.n.t.id)?.plan.industry).filter(Boolean)).size>1
+  for(const m of mentions){
+   if(multiIndustry){
+    const turnId=m.turn?.id||m.n.t.id,industry=planAt(turnId)?.plan.industry
+    if(industry)card.append(link(industry+' · 这轮对话',href('home','turn-'+turnId),'taglink'))
+   }
+   if(m.step){
+    card.append(node('p',m.step.handoff),link(m.step.name+' · 查看行业图',href('route','plan-'+m.turn.id),'taglink'));continue
+   }
+   const ctx=(m.n.view.stages||[]).map(s=>previousStages[s]||s).join(' / ')
+   if(m.task)card.append(node('p',m.task))
+   card.append(link((ctx?ctx+' · ':'')+m.n.title,href(m.n.topic,m.n.id),'taglink'))
+  }
+  {
+   const scoped=new Map()
+   for(const m of mentions){
+    const t=m.turn||m.n.t,names=m.step?[m.step.name]:[...(m.n.view.stages||[]),...(m.n.view.atlasSteps||[])]
+    for(const r of pitfallRecords(t))if(names.includes(r.stage))scoped.set([t.id,r.ref,r.title].join('/'),r)
+   }
+   if(selected){
+    container.append(card);pitfallPanel(container,[...scoped.values()],'同环节踩坑点','这个角色所在环节还没有可对照原帖的踩坑记录。');continue
+   }
+   if(scoped.size)card.append(link('查看同环节踩坑点 · '+scoped.size,href('buyers',(batch?'from-'+batch.id+'-':'')+key),'link'))
+  }
+  const m=mentions[0],step=m.step?.name||m.n?.view.stages?.[0]||'其他角色'
+  const label=previousStages[step]||step
+  if(!groups.has(label))groups.set(label,[])
+  groups.get(label).push(card)
+ }
+ for(const [label,cards] of groups){const group=details(label+' · '+cards.length+' 个角色');group.className='role-group';group.open=label===groups.keys().next().value;group.append(...cards);container.append(group)}
+}
+
+function roleView(container,notes){
+ const batchId=/^from-(\d+)/.exec(route().id),batch=batchId?turns.find(t=>t.id===Number(batchId[1])):null
+ const id=stageId()
+ if(id.startsWith('person-')){roleEntries(container,batch);return}
+ const people=roleDirectory(batch),files=notes.filter(n=>n.topic==='buyers')
+ const tab=id==='materials'||(!people.size&&files.length)?'materials':'people'
+ const nav=node('nav','','reading-switch');nav.setAttribute('aria-label','选择角色或资料')
+ for(const [key,label,count] of [['people','角色目录',people.size],['materials','企业与资料',files.length]]){
+  if(!count)continue
+  const a=link(label+' · '+count,href('buyers',scopeId(key)));if(tab===key)a.setAttribute('aria-current','page');nav.append(a)
+ }
+ if(nav.childElementCount>1)container.append(nav)
+ if(tab==='people'){
+  pitfallPanel(container,(batch?[batch]:turns).flatMap(pitfallRecords),'踩坑点','当前角色目录还没有可对照原帖的踩坑记录。')
+  if(people.size)roleEntries(container,batch)
+  else container.append(node('p','尚未整理出具体角色。','empty'))
+  return
+ }
+ for(const [isMaterial,title] of [[false,'参与者与分工'],[true,'行业资料']]){
+  const group=files.filter(n=>(n.kind==='行业资料')===isMaterial);if(!group.length)continue
+  const section=node('section','','reading-index industry-reading');section.append(node('h2',title))
+  for(const n of group){
+   const card=node('article','','profile-line'),src=source(n.t,n.source?.ref||n.case?.ref)[0]
+   card.append(link(n.view.target||n.title,href('buyers',n.id),'story-title'))
+   if(n.view.target&&n.view.target!==n.title)card.append(node('p',n.title,'story-extract'))
+   if(src)card.append(node('small','原帖 '+src.ref+' · '+src.AuthorName,'byline'))
+   section.append(card)
+  }
+  container.append(section)
+ }
+}
+
+const euDirective='https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011L0083-20260927'
+function stagesOf(n){
+ const stages=Array.isArray(n.view.stages)?n.view.stages.filter(s=>typeof s==='string').map(stageKey).filter(k=>Object.hasOwn(stageNames,k)):[]
+ return stages.length?stages:['unknown']
+}
+function shortTitle(n){return n.view.branch||n.view.issue||(n.topic==='buyers'?n.view.target:'')||n.title}
+function routeMap(container,notes){
+ const supply=notes.filter(n=>n.view.role==='supply'),groups=new Map()
+ for(const n of notes.filter(n=>n.view.role!=='supply')){
+  const goal=n.view.goal&&turns.some(t=>t.id<=n.t.id&&t.text.includes(n.view.goal))?n.view.goal:(planAt(n.t.id)?.plan.goal||'从我的起点出发')
+  if(!groups.has(goal))groups.set(goal,[])
+  groups.get(goal).push(n)
+ }
+ for(const [goal,branches] of groups){
+  const map=node('section','','mindmap'),root=link('',href('home','turn-'+branches[0].t.id),'map-goal'),tree=node('ul','','paths')
+  root.append(node('small','我的目的'),node('strong',goal))
+  for(const n of branches){
+   const li=node('li'),a=link('',href('route',n.id),'path-node')
+   a.append(node('strong',shortTitle(n)),node('span',n.view.step?'先试 · '+n.view.step:'查看做法与案例依据'))
+   if(pick()===n.title)a.append(node('small','当前探索'))
+   li.append(a);tree.append(li)
+  }
+  map.append(root,tree);container.append(map)
+ }
+ if(supply.length){
+  const d=details('供货准备 · '+supply.length+' 项');d.className='extra-view'
+  for(const n of supply)d.append(link(shortTitle(n),href('route',n.id),'taglink'))
+  container.append(d)
+ }
+}
+function buyerView(container,notes){
+ const sorted=[...notes].reverse(),primary=sorted.find(n=>n.view.target&&n.view.question)||sorted[0]
+ const card=node('article','','buyer-focus')
+ card.append(node('small','准备接触的对象'),node('h2',primary.view.target||primary.title))
+ if(primary.view.question){
+  card.append(node('small','第一次联系，先问这一句'),node('blockquote',primary.view.question))
+  sectionText(card,'接下来听什么',primary.view.signal)
+ }else{sectionText(card,'待验证的线索',primary.body)}
+ card.append(link('查看这条线索与原对话 ↗',href('buyers',primary.id),'link'));container.append(card)
+ const rest=sorted.filter(n=>n!==primary)
+ if(rest.length){const d=details('其他买家线索 · '+rest.length+' 条');for(const n of rest)d.append(link(shortTitle(n),href('buyers',n.id),'taglink'));container.append(d)}
+}
+const nationalStatutes=/* NATIONAL_STATUTES */ {}
+function isReturnIssue(n){
+ const text=[n.view.issue,n.title,n.anchor].join(' ')
+ return n.kind==='法律待核'&&(/退货|撤回|退换/.test(text)||(/当地法律/.test(n.anchor)&&/退货条款和当地法律/.test(n.t.text)))
+}
+function lawPanel(stage){
+ const panel=node('section','','law-panel'),filters=node('div','','law-filters'),result=node('div','','law-result')
+ result.setAttribute('aria-live','polite')
+ panel.append(node('h4','查国家法律原文'),filters,result)
+ const key='dukouLawReference.'+code
+ function select(label,options,field){
+  const wrap=node('label'),input=node('select');input.setAttribute('aria-label',label);wrap.append(node('span',label),input);filters.append(wrap)
+  for(const [value,title] of options){const option=node('option',title);option.value=value;input.append(option)}
+  input.value=sessionStorage.getItem(key+'.'+field)||''
+  input.onchange=()=>{sessionStorage.setItem(key+'.'+field,input.value);update()}
+  return input
+ }
+ const country=select('参考国家',[['','选择国家'],['ES','西班牙'],['DE','德国'],['other','其他国家']], 'country')
+ const buyer=select('购买用途',[['','选择用途'],['trade','店铺进货'],['consumer','个人网购']], 'buyer')
+ function update(){
+  result.replaceChildren()
+  if(country.value==='other'){result.append(node('p','其他国家的退货法规尚未收录。可在主聊天补充销售地和买家用途，继续核查。'));return}
+  if(!country.value||!buyer.value){result.append(node('p','按参考国家和购买用途查看已核条文。本次选择仅用于查阅。'));return}
+  const entry=nationalStatutes[country.value]?.[buyer.value]?.[stage]
+  if(!entry){result.append(node('p','这个交易环节还没有已核实的国家条文。'));return}
+  result.append(node('small','已核官方原文 · '+entry.reviewed),node('p',entry.step))
+  const refs=node('div','','national-refs')
+  for(const [index,[article,what,url]] of entry.sources.entries()){
+   const a=link(article+' ↗',url);a.title=what;a.target='_blank';a.rel='noreferrer'
+   const item=node('div','','law-cite'),excerpt=node('p','','official-excerpt')
+   excerpt.setAttribute('aria-live','polite')
+   const load=button('读取原文',async()=>{
+    load.disabled=true;excerpt.textContent='正在读取官方站…'
+    try{
+     const data=await api('/api/law/read',{country:country.value,buyer:buyer.value,stage,article:index+1})
+     excerpt.textContent=data.status==='fetched'?'官方正文节选 · '+data.fetched.slice(0,10)+'\n'+data.excerpt:(data.message||'尚未取得条文。')
+    }catch{excerpt.textContent='本次读取失败，可通过条号打开官方网页。'}
+    finally{load.disabled=false}
+   },'aux')
+   item.append(a,load,excerpt);refs.append(item)
+  }
+  result.append(refs,node('p','适用前提：'+entry.scope,'law-scope'))
+  if(entry.crossBorder){
+   const info=node('div','','law-scope');info.append(node('span','跨境批发还要核对合同、双方营业地和国际货物销售公约是否适用。 '))
+   const a=link('UNCITRAL 公约原文 ↗',entry.crossBorder);a.target='_blank';a.rel='noreferrer';info.append(a);result.append(info)
+  }
+ }
+ update();return panel
+}
+
+function returnLawAtStage(stage){
+ if(['sale','after'].includes(stage)){
+  const section=node('div');section.append(lawPanel(stage),articleExample(stage));return section
+ }
+ const box=node('div'),label=node('label','选择要核查的环节 '),select=node('select'),result=node('div')
+ for(const [value,title] of [['','选择环节'],['sale','成交前告知'],['after','收货后退货']]){
+  const o=node('option',title);o.value=value;select.append(o)
+ }
+ label.append(select);box.append(label,result)
+ select.onchange=()=>{result.replaceChildren();if(select.value)result.append(returnLawAtStage(select.value))}
+ return box
+}
+function articleExample(stage){
+ const sale=stage==='sale',d=details('条文示例 · 欧盟消费者远程购物')
+ d.className='article-example'
+ d.append(node('p','《消费者权利指令》2011/83/EU'))
+ sectionText(d,sale?'第 6(1)(h) 条 · 订约前':'第 9 条、第 16(c) 条 · 售后',sale?'若消费者享有撤回权，经营者须在订约前说明行使条件、期限与程序。':'核对通常的十四天撤回期限及起算点，并检查按买家规格制作或明显个性化商品的例外。')
+ d.append(node('p','适用前提是对消费者的交易。礼品店为经营而进货时，不能直接套用本例；还需确定国家和当地实施法。'))
+ const a=link('查看 EUR-Lex 官方条文 ↗',euDirective,'link');a.target='_blank';a.rel='noreferrer';d.append(a);return d
+}
+function scopeId(id){
+ const match=/^from-\d+/.exec(route().id)
+ return match?[match[0],id].filter(Boolean).join('-'):id
+}
+function stageId(){return route().id.replace(/^from-\d+-?/,'')}
+function scopedNotes(topic){
+ const batch=/^from-(\d+)(?:-|$)/.exec(route().id)
+ return allNotes().filter(n=>n.topic===topic&&(!batch||n.t.id===Number(batch[1])))
+}
+function readingStages(notes){
+ const batch=/^from-(\d+)(?:-|$)/.exec(route().id)
+ const current=batch?planAt(Number(batch[1])):null
+ const selected=new Set([...(current?.plan.steps||[]).map(s=>stageKey(s.name)),...notes.flatMap(stagesOf)])
+ return Object.keys(stageNames).filter(key=>(!current||selected.has(key))&&(key!=='unknown'||notes.some(n=>stagesOf(n).includes(key))))
+}
+function ruleSteps(container,notes){
+ const tagged=readingStages(notes)
+ const requested=stageId().replace(/^stage-/,'')
+ const active=tagged.includes(requested)?requested:tagged.find(s=>notes.some(n=>stagesOf(n).includes(s)))||tagged[0]
+ const items=notes.filter(n=>stagesOf(n).includes(active)),body=node('section','','stage-body')
+ if(tagged.length){
+  const label=node('label','','stage-filter'),select=node('select');label.append(node('span','核查环节'),select)
+  for(const k of tagged){const count=notes.filter(n=>stagesOf(n).includes(k)).length;const option=node('option',stageNames[k]+' · '+count+' 项');option.value=k;option.selected=k===active;select.append(option)}
+  select.onchange=()=>{location.hash=href('rules',scopeId('stage-'+select.value))};container.append(label)
+ }
+ if(!items.length){
+  body.append(node('p','本项目在这个步骤还没有核查记录。','muted'))
+  const batch=/^from-(\d+)/.exec(route().id),turnId=batch?Number(batch[1]):turns.at(-1)?.id
+  if(stageNames[active])body.append(askInHome('在「'+stageNames[active]+'」这一步，哪些要求要向谁核对？有哪些可查的原始文件？',turnId))
+ }
+ for(const n of items){
+  const type=ruleTypes[n.kind],row=node('article','','stage-issue')
+  row.append(node('small',(type?.name||n.kind)+' · 待核','kind'),node('h3',n.view.issue||n.title),node('p',n.view.decisions?.[active]||n.body))
+  row.append(link('查看核对条件和来源线索 ↗',href('rules',n.id),'link'))
+  body.append(row)
+ }
+ if(items.some(isReturnIssue)){const laws=details('按国家和购买用途查退货条文');laws.className='law-reference';laws.append(returnLawAtStage(active));body.append(laws)}
+ const experiences=scopedNotes('stories').filter(n=>stagesOf(n).includes(active))
+ if(experiences.length)body.append(link('同一环节的同行经历 · '+experiences.length,href('stories',scopeId('step-'+active)),'taglink'))
+ container.append(body)
+}
+function tradeReading(container,notes){
+ const wanted=stageId().replace(/^step-/,'')
+ const stages=readingStages(notes)
+ const current=stages.includes(wanted)?wanted:'all'
+ const strip=node('nav','','trade-stages');strip.setAttribute('aria-label','按业务环节阅读经历')
+ for(const s of ['all',...stages.filter(k=>k===current||notes.some(n=>stagesOf(n).includes(k)))]){
+  const name=s==='all'?'全部经历':stageNames[s]
+  const a=link(name,href('stories',scopeId(s==='all'?'':'step-'+s)))
+  if(current===s)a.setAttribute('aria-current','page')
+  strip.append(a)
+ }
+ container.append(strip)
+ const visible=notes.filter(n=>current==='all'||stagesOf(n).includes(current))
+ if(current!=='all'&&scopedNotes('rules').some(n=>stagesOf(n).includes(current)))container.append(link('查看同一环节的待核要求',href('rules',scopeId('stage-'+current)),'taglink'))
+ if(!visible.length){container.append(node('p','这一步还没有收录同行经历。','empty'));return}
+ for(const n of visible){
+  const row=node('article','','story-line'),src=source(n.t,n.case?.ref)[0]
+  row.append(node('small',[n.kind,src?.AuthorName].filter(Boolean).join(' · '),'byline'))
+  row.classList.add('story-index-row');row.append(link(shortTitle(n),href('stories',n.id),'story-title'),node('p',n.case?.action||n.body,'story-extract'));container.append(row)
+ }
+}
+function relatedNotes(n,topic){
+ return allNotes().filter(other=>other.topic===topic&&other.t.id===n.t.id&&n.case?.ref&&other.case?.ref===n.case.ref)
+}
+function lessonDetail(card,n){
+ if(!n.view.lesson||!n.view.lessonQuote)return
+ const box=node('section','','story-lesson')
+ box.append(node('small',(stageNames[stageKey(n.view.lessonStage||'')]||'相关环节')+' · '+n.view.lessonType),node('p',n.view.lesson),node('blockquote','“'+n.view.lessonQuote+'”'),caseSource(n),node('p',n.view.lessonContext||''))
+ card.append(box)
+}
+
+function topicOverview(container,page,notes){
+ if(page==='route'&&plans.length){
+  const batch=/^from-(\d+)$/.exec(route().id)
+  const selected=batch?planAt(Number(batch[1])):plans.find(p=>'plan-'+p.t.id===route().id)||plans.at(-1)
+  projectAtlas(container,batch?turns.find(t=>t.id===Number(batch[1])):null)
+  const routeNotes=notes.filter(n=>!selected||planAt(n.t.id)?.t.id===selected.t.id)
+  if(routeNotes.length){
+   if(selected?.plan.mode==='learn'){const more=details('查看相关路线');more.className='extra-view';routeMap(more,routeNotes);container.append(more)}
+   else{const choices=node('section','','route-options');choices.append(node('h2','可以尝试的方向'));for(const n of routeNotes)choices.append(link(shortTitle(n),href(n.topic,n.id),'reading-row'));container.append(choices)}
+  }
+  return
+ }
+ if(page==='buyers'&&(industryProject||plans.some(p=>p.t.reply?.exploration)||!turns.length)){roleView(container,notes);return}
+ if(page==='rules'&&!notes.length&&!Object.keys(stageNames).some(k=>k!=='unknown')){container.append(node('p','这里会记录本项目需要核对的流程、平台或法律要求。','empty'));return}
+ if(page==='rules'){ruleSteps(container,notes);return}
+ if(!notes.length){container.append(node('p',topicEmpty[page],'empty'));return}
+ if(page==='route'){routeMap(container,notes);return}
+ if(page==='buyers'){buyerView(container,notes);return}
+ tradeReading(container,notes)
+}
+function renderTree(notes,page,id){
+ const nav=$('#tree');nav.replaceChildren()
+ const root=link('主聊天',href('home'),'root');root.prepend(icon('home'))
+ if(page==='home')root.setAttribute('aria-current','page')
+ nav.append(root)
+ const goals=[...new Set([...plans.map(p=>p.plan.goal),...notes.filter(n=>n.topic==='route'&&n.view.goal&&turns.some(t=>t.text.includes(n.view.goal))).map(n=>n.view.goal)])]
+ if(goals.length){const caption=node('div','','tree-purpose');caption.append(node('small','项目目的'),node('b',goals.join(' / ')));nav.append(caption)}
+ const list=node('ul','','tree-list')
+ for(const k of topics){
+  const li=node('li'),group=notes.filter(n=>n.topic===k),old=turns.filter(t=>t.legacy&&t.page===k)
+  const a=link(pages[k],href(k),'branch');a.dataset.page=k;a.prepend(icon(k));const count=k==='route'&&plans.length?plans.length:group.length+old.length;a.append(node('small',count?String(count):''))
+  if(page===k)a.setAttribute('aria-current',id?'location':'page')
+  li.append(a)
+  const entries=group.map(n=>[shortTitle(n),n.id]).concat(old.map(t=>[t.text.slice(0,25),'turn-'+t.id]))
+  if(k==='buyers'&&plans.length){
+   const people=roleDirectory(null)
+   a.querySelector('small').textContent=String(entries.length+people.size)
+   for(const name of [...people.keys()].slice(0,4))entries.push([name,'person-'+stageKey(name)])
+  }
+  if(entries.length){
+   const sub=node('ul','','tree-list')
+   for(const [title,key] of entries){const child=node('li'),leaf=link(title,href(k,key),'leaf');if(page===k&&id===key)leaf.setAttribute('aria-current','page');child.append(leaf);sub.append(child)}
+   li.append(sub)
+  }
+  list.append(li)
+ }
+ nav.append(list)
+ if(pick())nav.append(node('small','当前探索 · '+pick()),button('取消',()=>savePick('')))
+}
+function chatTurn(t){
+ if(t.legacy){const a=entry(t,t.page==='route');a.id='turn-'+t.id;return a}
+ const a=node('article','','turn');a.id='turn-'+t.id
+ if(t.parent!=null){const origin=turns.find(r=>r.id===t.parent)?.reply?.notes?.[t.index];if(origin)a.append(link('接着讨论 · '+origin.title,href('home','turn-'+t.parent),'toplink'))}
+ a.append(node('div',t.text,'user'))
+ if(!t.answer){a.append(node('p',t.working?'刘看山正在处理…':'消息已保存，等待看山工作台接入。','wait'));if(!t.working&&!listening)a.append(button('查看连接指令',openSetup));return a}
+ const answer=t.reply?.reply||t.answer,plan=planOf(t),lead=answer.split(/\n\s*\n/)[0]
+ if(plan?.mode==='learn'&&lead.length<answer.length&&answer.length>520){
+  a.append(node('p',lead,'answer-lead'))
+  const companies=(t.reply?.notes||[]).filter(n=>n.company&&n.kind==='角色分工').map(n=>n.company)
+  if(companies.length)a.append(node('p','本轮提到的企业 · '+[...new Set(companies)].slice(0,4).join('、'),'answer-companies'))
+  const more=details('阅读完整回答');more.className='answer-more';more.append(annotatedAnswer(answer,t));if(t.display?.reviewNotes?.some(r=>r.inlineAnchor))more.querySelector('summary').append(node('small',' · 含原句旁的资料复核'));a.append(more)
+ }else a.append(annotatedAnswer(answer,t))
+ showCountCheck(a,t,answer)
+ appendReview(a,t)
+ const refs=t.sources||[],notes=t.reply?.notes||[]
+ const organized=notes.map((n,i)=>presentNote(n,t,i))
+ const guide=plan?.mode==='learn',secondary=node('nav','','turn-more-links')
+ if(organized.length||planOf(t)){
+  const links=node('nav','','turn-topics');links.setAttribute('aria-label','这轮整理出的资料')
+  if(plan?.mode==='learn'){
+   const map=link('',href('route','plan-'+t.id),'map-preview');map.setAttribute('aria-label','本轮行业运作图');map.append(node('b','本轮行业运作图 ↗'),node('span',plan.steps.map(s=>previousStages[s.name]||s.name).join(' → ')));links.append(map)
+  }else if(plan)links.append(link('本轮行业路线图',href('route','plan-'+t.id)))
+  const topicsNav=guide?secondary:links
+  if(roleDirectory(t).size)topicsNav.append(link(organized.some(n=>n.kind==='行业资料')?'本轮行业角色与资料':'本轮行业角色',href('buyers','from-'+t.id)))
+  for(const key of topics){
+   const items=organized.filter(n=>n.topic===key)
+   if(items.length&&!(key==='buyers'&&roleDirectory(t).size))topicsNav.append(link(pages[key]+' · '+items.length,href(key,items.length===1?items[0].id:'from-'+t.id)))
+  }
+  a.append(links)
+ }
+ if(refs.length||notes.length||t.query||t.citationAudit?.unavailable?.length){
+  const d=details(refs.length?'查看依据 · '+refs.length+' 篇知乎原帖':'查看整理结果'),links=node('div','','refs')
+  if(secondary.childElementCount){d.querySelector('summary').textContent='本轮资料与依据'+(refs.length?' · '+refs.length+' 篇原帖':'');d.append(secondary)}
+  const queries=t.queries?.length?t.queries:(t.query?[t.query]:[])
+  for(const [i,q] of queries.entries())d.append(node('p',(queries.length>1?'检索 '+(i+1):'检索词')+' · '+q,'byline'))
+  renderRefs(links,refs);d.append(links)
+  const audit=t.citationAudit
+  if(audit?.restoredInView?.length)d.append(node('p','从同轮检索记录补出的原帖编号：'+audit.restoredInView.join('、'),'byline'))
+  if(audit?.unavailable?.length)d.append(node('p','正文提到的原帖 '+audit.unavailable.join('、')+' 缺少同轮可回看的来源。','byline'))
+  if(!guide)notes.map((n,i)=>presentNote(n,t,i)).forEach(n=>d.append(link(pages[n.topic]+' › '+shortTitle(n),href(n.topic,n.id),'taglink')))
+  a.append(d)
+ }
+ return a
+}
+function updateSend(){ $('#send').disabled=route().page!=='home'||!ready||posting||projectTurns.some(t=>t.answer==null)||!$('#message').value.trim() }
+function render(){
+ selectIndustryView()
+ const {page,id}=route(),isHome=page==='home',address=code+'/'+industryRoot+'/'+page+'/'+id,changed=active!==address
+ active=address
+ const broaden=setIndustryView()
+ const notes=allNotes(),focus=notes.find(n=>n.topic===page&&n.id===id),content=$('#content')
+ const relocated=notes.find(n=>n.id===id&&n.originalTopic===page&&n.topic!==page)
+ if(relocated){location.replace(href(relocated.topic,id));return}
+ const moved=notes.find(n=>n.id===id&&n.view.role==='supply'&&n.topic==='route')
+ if(page==='buyers'&&moved){location.replace(href('route',id));return}
+ const opened=new Set(Array.from(content.querySelectorAll('.turn>details[open]'),d=>d.parentElement.id+'/'+d.className))
+ $('#room').className='room '+(isHome?(turns.length?'home-known':'home-empty'):'topic-view')
+ $('#heading').textContent=isHome?'和刘看山聊聊':pages[page];document.title=pages[page]+' · 渡口';$('#intro').textContent=(broaden&&({buyers:'查看参与者的职责、相关资料和出处。',rules:'按环节查看要核对的要求和依据。',stories:'按行业环节看同行做过什么、遇到过什么。'})[page])||(page==='route'&&pages.route==='行业运作图'?'按需求到交付的顺序看谁负责、交接什么，再打开相关经历。':hints[page])
+ const context=$('#reading-industry'),batchNumber=/^from-(\d+)/.exec(id)
+ const localPlan=focus?planAt(focus.t.id):batchNumber?planAt(Number(batchNumber[1])):null
+ const names=[...new Set((localPlan?[localPlan]:plans).map(p=>p.plan.industry))]
+ context.hidden=industryChoices.size>1||isHome||page==='route'||!names.length;context.textContent=names.join(' · ')
+ $('#form').hidden=!isHome
+ renderTree(notes,page,id);filterTree();syncNav(page);content.replaceChildren()
+ if(isHome){
+  for(const t of turns)content.append(chatTurn(t))
+  for(const d of content.querySelectorAll('.turn>details'))if(opened.has(d.parentElement.id+'/'+d.className))d.open=true
+ }else{
+  if(focus){
+   const card=noteCard(focus,true);appendReview(card,focus.t,focus.i)
+   content.append(link('‹ 查看全部'+pages[page],href(page),'toplink'),card)
+  }
+  else{
+   const from=/^from-(\d+)(?:-|$)/.exec(id),batch=from&&turns.find(t=>String(t.id)===from[1])
+   if(batch)content.append(link('‹ 回到这轮主聊天',href('home','turn-'+batch.id),'toplink'),link('查看全部'+pages[page],href(page),'taglink'))
+   topicOverview(content,page,notes.filter(n=>n.topic===page&&(!batch||n.t.id===batch.id)))
+   for(const t of turns.filter(t=>!batch&&t.legacy&&(t.page===page||page==='stories'&&t.sources.length))){
+    const a=node('article','','note');a.id='turn-'+t.id;a.append(node('small','历史记录'),node('h3',t.text),link('查看原对话',href('home','turn-'+t.id),'link'))
+    const refs=node('div','','refs');renderRefs(refs,t.sources);a.append(refs);content.append(a)
+   }
+  }
+ }
+ $('#examples').hidden=!isHome||!!turns.length
+ const pending=projectTurns.find(t=>t.answer==null)
+ $('#status').textContent=!ready?'正在连接本地服务…':pending?(pending.working?'看山正在处理':'等待看山工作台接入'):listening?'看山已接入':'看山工作台 · 本机演示'
+ $('#copy').disabled=!ready;$('#reset').disabled=posting;$('#projects').disabled=posting;$('#command').textContent=instruction();updateSend()
+ if(changed)$('#stream').scrollTop=0
+ if(id.startsWith('turn-')&&scrolled!==address&&document.getElementById(id)){scrolled=address;document.getElementById(id).scrollIntoView({block:'center'})}
+ if(!id.startsWith('turn-'))scrolled=''
+}
+function remember(){
+ let items={};try{items=JSON.parse(localStorage.dukouProjects||'{}')}catch{}
+ items[code]=projectTurns[0]?.text.slice(0,32)||'新项目 '+code.slice(-4);localStorage.dukouProjects=JSON.stringify(items)
+ $('#projects').replaceChildren(...Object.entries(items).reverse().map(([k,v])=>{const o=node('option',v);o.value=k;o.selected=k===code;return o}))
+}
+async function poll(){
+ if(!code||fetching)return
+ const target=code;fetching=true
+ try{const s=await api('/api/chat/'+target);if(target!==code)return
+  const value=JSON.stringify(s);if(value===stamp)return
+  const stream=$('#stream'),waiting=projectTurns.find(t=>t.answer==null),nearEnd=stream.scrollHeight-stream.clientHeight-stream.scrollTop<90
+  stamp=value;industryProject=!!s.industry;projectTurns=s.turns.map(readTurn);ready=true;listening=s.listening;remember();render()
+  if(route().page==='home'&&nearEnd&&waiting&&turns.find(t=>t.id===waiting.id)?.answer)stream.scrollTop=stream.scrollHeight
+ }catch(e){if(target===code){ready=false;stamp='';$('#error').textContent=e.message;render()}}
+ finally{fetching=false;if(target!==code)poll()}
+}
+async function openProject(target){
+ code=target;industryProject=false;sessionStorage.dukouChat=code;projectTurns=[];turns=[];ready=false;stamp='';active='';scrolled=''
+ $('#error').textContent='';$('#search').value='';render();await poll()
+}
+async function navigate(){
+ if(location.hash==='#new'){
+  const next=await api('/api/chat',{})
+  history.replaceState(null,'','#p/'+next.code+'/home')
+  await openProject(next.code);return
+ }
+ const target=requestedCode()||sessionStorage.dukouChat||(await api('/api/chat',{})).code
+ if(target!==code)await openProject(target);else render()
+}
+for(const item of document.querySelectorAll('[data-icon]'))item.append(icon(item.dataset.icon))
+navButtons($('#railnav'),false);navButtons($('#mobilenav'),true)
+$('#menu').onclick=()=>drawer(true);$('#closeDrawer').onclick=$('#scrim').onclick=()=>drawer(false)
+for(const b of document.querySelectorAll('[data-setup]'))b.onclick=openSetup
+$('#openTools').onclick=()=>{drawer(true,false);$('#outline').open=true;$('#search').focus()}
+$('#search').oninput=filterTree
+$('#sidebar').addEventListener('click',e=>{if(e.target.closest('a')&&narrow.matches)drawer(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('drawer-open'))drawer(false)})
+let edgeStart=null
+document.addEventListener('touchstart',e=>{const t=e.touches[0];edgeStart=narrow.matches&&e.touches.length===1&&(t.clientX<24||document.body.classList.contains('drawer-open'))?[t.clientX,t.clientY]:null},{passive:true})
+document.addEventListener('touchend',e=>{if(!edgeStart)return;const t=e.changedTouches[0],dx=t.clientX-edgeStart[0];if(Math.abs(dx)>65&&Math.abs(t.clientY-edgeStart[1])<40)drawer(dx>0);edgeStart=null},{passive:true})
+narrow.addEventListener('change',()=>drawer(false,false));drawer(false,false)
+for(const [label,text] of [['想看懂一个行业','我想了解活动礼品行业，从公司提需求到验收，有哪些人参与？'],['想试一门生意','我认识两三家工厂，想试着做国内企业礼品采购，怎么验证需求、算清第一单？'],['想探索入行','我想了解采购跟单这个岗位，平时在做什么？有什么小任务适合先试试？']])$('#examples').append(button(label,()=>{$('#message').value=text;fitMessage();updateSend();$('#message').focus()}))
+$('#message').placeholder='发消息…';$('#message').oninput=()=>{fitMessage();updateSend()}
+$('#message').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(!$('#send').disabled)$('#form').requestSubmit()}}
+$('#industry-select').onchange=e=>{location.hash=sectorHref(route().page,Number(e.target.value))}
+$('#projects').onchange=e=>{drawer(false,false);location.hash='#p/'+e.target.value+'/home'}
+$('#reset').onclick=async()=>{if(posting)return;drawer(false,false);try{const next=await api('/api/chat',{});location.hash='#p/'+next.code+'/home'}catch(e){$('#error').textContent=e.message}}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(instruction());$('#copy').textContent='已复制'}catch{$('#setup details').open=true}}
+$('#form').onsubmit=async e=>{
+ e.preventDefault();if(route().page!=='home'||$('#send').disabled)return
+ const target=code,raw=$('#message').value,message=raw.trim(),key=editingKey,root=industryRoot,old=retries.get(key)
+ const nonce=old?.message===message?old.nonce:crypto.randomUUID()
+ retries.set(key,{message,nonce});posting=true;$('#error').textContent='';render()
+ try{
+  const saved=await api('/api/chat/'+target+'/send',{nonce,message,page:'home',direction:pick(),industryRoot:root||null});retries.delete(key)
+  if(editingKey===key&&route().page==='home'&&saved.turnId)location.hash='#p/'+target+'/home/turn-'+saved.turnId
+  if(editingKey===key&&$('#message').value===raw)$('#message').value=''
+  else if(drafts.get(key)===raw)drafts.delete(key)
+  await poll();if(target===code&&route().page==='home')$('#stream').scrollTop=$('#stream').scrollHeight
+ }catch(err){$('#error').textContent=err.message}finally{posting=false;render();fitMessage()}
+}
+addEventListener('hashchange',()=>navigate().catch(e=>$('#error').textContent=e.message))
+render();navigate().catch(e=>$('#error').textContent=e.message);setInterval(poll,1200)
+</script></body></html>

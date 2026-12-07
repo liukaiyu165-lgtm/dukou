@@ -1,0 +1,7 @@
+usage.sqlite3*
+__pycache__/
+*.pyc
+.dukou/
+.env*
+*.secret
+.DS_Store
