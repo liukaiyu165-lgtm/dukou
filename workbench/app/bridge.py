@@ -267,6 +267,8 @@ def receive(code):
                         result['focused_note']=focus_note(conn,code,meta['parent_turn'],meta['note_index'],meta['page'])
                 elif row['question'].startswith(route_match.PREFIX):
                     result['reply_contract']=route_match.GUIDE
+                if 'reply_contract' in result:
+                    result['answer_size_hint'] = '整份 answer（正文、资料条目、引用等字段合计）的 JSON 限 7000 字符。简洁作答，条目保留必要的证据。'
                 return result
         if time.monotonic()>=deadline:
             return dict(idle=True, instruction='暂时没有新消息。结束本次值守；稍后可用相同连接指令再接入。')

@@ -9,16 +9,50 @@ try{
   if(saved?.topics?.length && saved.topics[saved.current])({topics,current}=saved);
 }catch{}
 function persist(){try{sessionStorage.setItem(storeKey,JSON.stringify({topics,current}));}catch{}}
+function renderKnowledge(thread){
+  const panel=el('knowledge'),groups=new Map(),nodes=new Set();
+  panel.hidden=!thread.turns.length;
+  if(panel.hidden)return;
+  const add=(left,verb,right,i,url)=>{
+    if(!left||!right)return;
+    const key=JSON.stringify([left,verb]);
+    if(!groups.has(key))groups.set(key,{left,verb,items:new Map()});
+    const items=groups.get(key).items;
+    if(!items.has(right))items.set(right,{i,url});
+    nodes.add(left);nodes.add(right);
+  };
+  thread.turns.forEach((turn,i)=>{
+    for(const step of turn.steps||[]){
+      add(thread.name,'包含环节',step.name,i);
+      add(step.name,'负责角色',step.role,i);
+      add(step.name,'交接物',step.handoff,i);
+    }
+    for(const ref of turn.sources||[])add(turn.q,'本轮检索',ref.title,i,ref.url);
+  });
+  const edges=[...groups.values()].reduce((n,g)=>n+g.items.size,0);
+  panel.replaceChildren(node('h2','行业知识图谱'),node('small',nodes.size+' 个节点 · '+edges+' 条关系'));
+  for(const g of groups.values()){
+    const section=node('section',''),list=node('ul','');
+    section.append(node('strong',g.left),node('small',' · '+g.verb));
+    for(const [label,info] of g.items){
+      const item=node('li',label),link=node('a',info.url?'原帖 ↗':'原回答');
+      if(info.url){link.href=info.url;link.target='_blank';link.rel='noreferrer';}
+      else link.href='#answer-'+(info.i+1);
+      item.append(link);list.append(item);
+    }
+    section.append(list);panel.append(section);
+  }
+}
 function display(){
-  const thread=topics[current];
+  const thread=topics[current];renderKnowledge(thread);
   el('intro').hidden=thread.turns.length>0;
   el('toolbar').hidden=topics.length===1&&!thread.turns.length;
   el('topics').replaceChildren(...topics.map((t,i)=>{const o=node('option',t.name);o.value=i;return o;}));
   el('topics').value=current;el('topics').disabled=pending;el('new').disabled=pending;
   el('q').value=thread.draft||'';el('send').disabled=pending;
-  el('answers').replaceChildren(...thread.turns.map(t=>{
+  el('answers').replaceChildren(...thread.turns.map((t,i)=>{
     const art=node('article',''), question=node('p',t.q), answer=node('div',t.a);
-    question.className='q';answer.className='body';art.append(question,answer);
+    art.id='answer-'+(i+1);question.className='q';answer.className='body';art.append(question,answer);
     if(t.steps?.length){
       const map=node('details',''),list=node('ol','');map.className='src';
       map.append(node('summary','查看本轮行业图 · '+t.steps.length+' 个环节'));

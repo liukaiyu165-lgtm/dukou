@@ -22,7 +22,7 @@ def dispatch(name,args,search):
     if name=='dukou_reply':
         answer=args['answer']
         if isinstance(answer,dict):
-            answer=json.dumps(answer,ensure_ascii=False)
+            answer=json.dumps(answer,ensure_ascii=False,separators=(',',':'))
         return finish(args['ticket'],answer,args.get('refs'))
     if name=='dukou_search':
         from bridge import store,ticket_row,user_messages,purpose

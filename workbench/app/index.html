@@ -57,7 +57,13 @@
 
 #reading-industry{color:var(--flow-muted);font-size:13px;letter-spacing:.04em;margin:0 0 5px}
 .atlas-head h2{text-wrap:balance}.room:has(.mode-title) #pagehead{display:none}.toplink+.taglink{margin-left:8px}
-.inline-review{display:grid;gap:4px;margin:8px 0;padding:8px 12px;border-left:3px solid #418267;background:#eff5f1;color:#244b3c;font-size:.9rem;white-space:normal}.inline-review a{width:fit-content}.pitfalls{margin:12px 0 16px;border-left:3px solid #9a6731;padding:4px 0 4px 12px;color:var(--ink)}.pitfalls>h3,.pitfalls>h4{font-size:15px;margin:2px 0 6px}.pitfall-item{padding:3px 0;overflow-wrap:anywhere}.pitfall-item summary{cursor:pointer;font-size:14px;line-height:1.55}.pitfall-item[open]{padding-bottom:10px}.pitfall-item .read-field{margin:8px 0}.pitfall-mark{color:#70491d;font-size:11px;grid-column:2;line-height:1.15}.flow-stop:has(.pitfall-mark){flex-wrap:wrap}.pitfall-item blockquote{margin:8px 0;padding:4px 10px;border-left:2px solid var(--line)}#industry-folder:not([hidden]){display:flex;align-items:center;gap:10px;margin:12px 0 18px;color:var(--muted);font-size:13px}#industry-select{min-width:0;max-width:75%;padding:6px 10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;font:inherit}@media(min-width:761px){.app{grid-template-columns:clamp(190px,19vw,270px) minmax(0,1fr)}.rail{display:none}}#openTools{display:none}.turn-more-links{display:flex;flex-wrap:wrap;gap:5px 14px;margin:9px 0}.turn-more-links a{font-size:14px;color:var(--accent)}.avatar::after,.heroavatar::after{content:'渡';color:#fff;font-weight:650;font-size:1.45rem;display:grid;place-items:center;height:100%}.heroavatar::after{font-size:2.4rem}</style></head><body><div class="app">
+.inline-review{display:grid;gap:4px;margin:8px 0;padding:8px 12px;border-left:3px solid #418267;background:#eff5f1;color:#244b3c;font-size:.9rem;white-space:normal}.inline-review a{width:fit-content}.pitfalls{margin:12px 0 16px;border-left:3px solid #9a6731;padding:4px 0 4px 12px;color:var(--ink)}.pitfalls>h3,.pitfalls>h4{font-size:15px;margin:2px 0 6px}.pitfall-item{padding:3px 0;overflow-wrap:anywhere}.pitfall-item summary{cursor:pointer;font-size:14px;line-height:1.55}.pitfall-item[open]{padding-bottom:10px}.pitfall-item .read-field{margin:8px 0}.pitfall-mark{color:#70491d;font-size:11px;grid-column:2;line-height:1.15}.flow-stop:has(.pitfall-mark){flex-wrap:wrap}.pitfall-item blockquote{margin:8px 0;padding:4px 10px;border-left:2px solid var(--line)}#industry-folder:not([hidden]){display:flex;align-items:center;gap:10px;margin:12px 0 18px;color:var(--muted);font-size:13px}#industry-select{min-width:0;max-width:75%;padding:6px 10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;font:inherit}@media(min-width:761px){.app{grid-template-columns:clamp(190px,19vw,270px) minmax(0,1fr)}.rail{display:none}}#openTools{display:none}.turn-more-links{display:flex;flex-wrap:wrap;gap:5px 14px;margin:9px 0}.turn-more-links a{font-size:14px;color:var(--accent)}.print-risks{margin:14px 0;padding:12px 15px;background:var(--card);border:1px solid var(--line);border-radius:12px}.print-risks summary{cursor:pointer;font-weight:600}.print-risks section{max-width:65ch;margin:16px 0}.print-risks h4,.print-risks p{margin:5px 0}.print-risks a{font-size:.9rem}#conversation-graph[hidden]{display:none}
+#conversation-graph{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--card);border-left:1px solid var(--line);padding:18px;color:var(--ink)}
+.room:has(#conversation-graph:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(260px,29%,420px);grid-template-areas:"head graph" "chat graph" "dock graph"}
+.roomhead{grid-area:auto}.room:has(#conversation-graph:not([hidden]))>.roomhead{grid-area:head}.room:has(#conversation-graph:not([hidden]))>.stream{grid-area:chat}.room:has(#conversation-graph:not([hidden]))>.dock{grid-area:dock}#conversation-graph{grid-area:graph}
+.cg-title h2{font:600 23px/1.4 'Songti SC',serif;margin:0}.cg-title small,.cg-caption,.cg-empty{color:var(--muted);font-size:12px}.cg-industry{font-size:14px;margin:14px 0 0;color:var(--ink)}.cg-empty{margin-top:12px}.cg-group{margin:12px 0 16px;border-top:1px solid var(--line);padding-top:10px}.cg-group h3{font-size:15px;margin:0}.cg-group ul{margin:5px 0 0 5px;padding:0 0 0 14px;border-left:1px solid var(--line);list-style:none}.cg-group li{position:relative;margin:5px 0;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.cg-group li::before{content:'';position:absolute;top:.76em;left:-15px;width:10px;border-top:1px solid var(--muted)}.cg-new>span{color:var(--accent)}.cg-source{display:inline-block;margin-left:6px;color:var(--muted);font-size:11px}.cg-title{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:900px){.room:has(#conversation-graph:not([hidden])){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"head" "graph" "chat" "dock"}#conversation-graph{max-height:clamp(96px,22dvh,160px);padding:8px 14px;border-left:0;border-bottom:1px solid var(--line)}.cg-title h2{font-size:18px}.cg-industry{display:none}.cg-group{margin:5px 0}.cg-empty{margin-top:3px}}
+.avatar::after,.heroavatar::after{content:'渡';color:#fff;font-weight:650;font-size:1.45rem;display:grid;place-items:center;height:100%}.heroavatar::after{font-size:2.4rem}</style></head><body><div class="app">
 <aside class="rail" aria-label="应用导航"><a class="monogram" href="#home" title="渡口首页">渡</a><nav id="railnav" class="railnav" aria-label="专题快捷入口"></nav><button class="iconbutton bottom" data-setup aria-label="连接看山工作台" title="连接看山工作台" data-icon="plug"></button></aside>
 <button class="scrim" id="scrim" aria-label="关闭项目目录" tabindex="-1"></button>
 <aside class="sidebar" id="sidebar" aria-label="项目目录"><div class="sidetop"><strong>渡口</strong><div class="side-actions"><button class="iconbutton" id="reset" aria-label="新项目" title="新项目" data-icon="new"></button><button class="mobile-only iconbutton" id="closeDrawer" aria-label="关闭目录" data-icon="close"></button></div></div>
@@ -66,7 +72,7 @@
 <main class="room" id="room"><header class="roomhead"><button class="mobile-only iconbutton" id="menu" data-icon="menu" aria-label="打开项目目录" aria-controls="sidebar" aria-expanded="false"></button><a class="identity" href="#home" title="返回主对话"><span class="avatar" role="img" aria-label="渡口标识"></span><b>刘看山</b></a><button class="utility" data-setup aria-label="连接看山工作台" title="连接看山工作台"><i data-icon="plug"></i><span>连接工作台</span></button></header>
 <section class="stream" id="stream" aria-label="对话与结论"><div class="inner"><label id="industry-folder" hidden><span>当前行业</span><select id="industry-select" aria-label="切换行业"></select></label><div id="pagehead"><span class="heroavatar" role="img" aria-label="渡口标识"></span><div id="reading-industry" hidden></div><h1 id="heading">和刘看山聊聊</h1><p class="intro" id="intro"></p></div><div id="content"></div><div class="examples" id="examples"></div></div></section>
 <footer class="dock"><div class="dock-inner"><form class="composer" id="form"><label for="message" id="ask">发送消息</label><div class="compose-line"><button type="button" class="iconbutton" id="openTools" aria-label="项目工具" title="项目工具" data-icon="plus"></button><textarea id="message" maxlength="1300" rows="1" required></textarea><button class="iconbutton action" id="send" aria-label="发送" title="发送" disabled data-icon="up"></button></div><div class="formmeta"><small id="status" role="status"></small></div><p id="error" role="alert"></p></form><nav class="mobilebar" id="mobilenav" aria-label="底部导航"></nav></div></footer>
-</main></div>
+<aside hidden id="conversation-graph" aria-label="当前行业知识图谱"></aside></main></div>
 <script>
 const $=s=>document.querySelector(s)
 const pages={home:'主聊天',route:'我的路线',stories:'同行经历',rules:'法律与平台',buyers:'当地买家'}
@@ -87,7 +93,7 @@ function route(){
  return {page:keys.includes(parts[0])?parts[0]:'home',id:parts[1]||'',root:scope?Number(scope[1]):0}
 }
 function addressedTurn(id){
- const match=/^(?:(?:turn|plan|from)-(\d+)(?:-|$)|(\d+)-\d+$)/.exec(id)
+ const match=/^(?:(?:turn|plan|from|graph)-(\d+)(?:-|$)|(\d+)-\d+$)/.exec(id)
  return match?Number(match[1]||match[2]):0
 }
 function sectorHref(page,root){return '#p/'+code+'/i'+root+'/'+page}
@@ -496,6 +502,119 @@ function interactiveAtlas(atlas,plan,t,related){
  layout.append(list,panel);atlas.append(layout);selectStep(Math.min(atlasSelection.get(key)||0,plan.steps.length-1))
 }
 
+const printRiskRecords=[
+  ['模型文件与成品的授权','客户能下载模型，拿它接单前还得看许可。嘉立创模型库允许个人学习使用；要分发文件或出售打印件，需核对相应商用授权。这是该平台的使用规则。','嘉立创模型库公告','https://www.jlc.com/portal/q7i55141.html'],
+  ['盗版手办怎样进入销售渠道','在上海一起案件中，涉案人员未经授权复刻动漫角色，用 3D 打印制作模型，再委托工厂开模，由代理销售。两名制造者的非法经营数额合计超过 3000 万元。2025 年 6 月终审维持原判，主犯获刑五年。','检察日报案件报道','https://njqx.jsjc.gov.cn/zt/tszs/202507/t20250711_265773.shtml'],
+  ['打印服务也有非法用途','据欧洲刑警组织通报，西班牙警方于 2021 年查处了一家非法制造 3D 打印武器的作坊。这是有记录的滥用个案。公开材料没有给出它在打印服务订单中的占比。','欧洲刑警组织通报','https://www.europol.europa.eu/media-press/newsroom/news/printing-insecurity-tackling-threat-of-3d-printed-guns-in-europe']
+ ]
+function isPrintingIndustry(name){return /^(?:3d\s*打印|增材制造)(?:行业|产业|（增材制造）|\(增材制造\))?$/i.test(name.trim())}
+function printIndustryRisks(atlas){
+ const section=details('3D 打印的灰色生意与违法案例')
+ section.className='print-risks'
+ section.append(node('p','补充阅读 · 以下资料由编辑在首轮回答后核对。'))
+ for(const [title,body,label,url] of printRiskRecords){
+  const item=node('section')
+  const source=link(label+' ↗',url,'link')
+  source.target='_blank';source.rel='noopener noreferrer'
+  item.append(node('h4',title),node('p',body),source);section.append(item)
+ }
+ atlas.append(section)
+}
+function graphData(history){
+ const nodes=new Map(),edges=new Map()
+ function identity(label){return label.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase()}
+ function add(left,verb,right,record){
+  if(!left?.trim()||!right?.trim())return
+  const a=identity(left),b=identity(right)
+  if(a===b)return
+  nodes.set(a,nodes.get(a)||left.trim());nodes.set(b,nodes.get(b)||right.trim())
+  const id=JSON.stringify([a,verb,b])
+  if(!edges.has(id))edges.set(id,{a,b,verb,records:[]})
+  edges.get(id).records.push(record)
+ }
+ for(const t of history){
+  const plan=planOf(t),industry=t.industryName||plan?.industry||planAt(t.id)?.plan.industry
+  if(!industry)continue
+  for(const step of plan?.steps||[]){
+   const r={t,kind:'回答中的行业梳理',body:step.handoff||step.question}
+   add(industry,'包含环节',step.name,r)
+   for(const role of step.roles||[])add(role,'参与',step.name,r)
+  }
+  for(const [i,raw] of (t.reply?.notes||[]).entries()){
+   const n=presentNote(raw,t,i),s=n.source||n.case
+   const refs=s?source(t,s.ref):[]
+   const record={t,kind:n.kind,body:n.body,refs,quote:s?.quote,note:n}
+   const stages=n.view.stages||n.view.atlasSteps||[]
+   for(const name of stages)add(previousStages[name]||name,'相关资料',n.title,record)
+   if(!stages.length)add(industry,'相关资料',n.title,record)
+   for(const role of n.view.roles||[]){
+    const parts=/^([^（(]+)[（(](.+)[）)]$/.exec(role)
+    if(!parts){add(n.title,'提到角色',role,record);continue}
+    for(const name of parts[1].split('、')){
+     add(n.title,'提到角色',name,record)
+     add(name,'分工',parts[2],record)
+    }
+   }
+   if(n.case?.gap)add(n.title,'待核',n.case.gap,record)
+   for(const review of (t.display?.reviewNotes||[]).filter(r=>r.noteIndex===i)){
+    add(n.title,'资料复核',review.claim,{t,kind:'编辑复核',body:review.body,review,note:n})
+   }
+  }
+  for(const review of (t.display?.reviewNotes||[]).filter(r=>r.noteIndex==null)){
+   add(industry,'资料复核',review.claim,{t,kind:'编辑复核',body:review.body,review})
+  }
+  if(t.reply?.gap||t.reply?.status==='gap')add(industry,'待核',t.text,{t,kind:'资料不足',body:t.reply.reply||t.text})
+ }
+ return {nodes,edges:[...edges.values()]}
+}
+let graphState=''
+function showConversationGraph(home){
+ const box=$('#conversation-graph')
+ box.hidden=!home
+ if(!home)return
+ const history=turns.filter(t=>t.reply&&t.answer)
+ const key=JSON.stringify([code,industryRoot,history.map(t=>[t.id,t.answer,t.display,t.sources])])
+ if(key===graphState)return
+ graphState=key
+ const {nodes,edges}=graphData(history),latest=history.at(-1)?.id
+ const groups=new Map()
+ for(const edge of edges){
+  const inverse=['分工','参与'].includes(edge.verb)
+  const anchor=inverse?edge.b:edge.a,peer=inverse?edge.a:edge.b
+  const id=JSON.stringify([anchor,edge.verb])
+  if(!groups.has(id))groups.set(id,{title:nodes.get(anchor),verb:edge.verb,inverse,items:[],last:0})
+  const g=groups.get(id)
+  g.items.push({name:nodes.get(peer),edge});g.last=Math.max(g.last,edge.records.at(-1).t.id)
+ }
+ const priority={'资料复核':0,'包含环节':1,'分工':2,'参与':3,'待核':4}
+ const sorted=[...groups.values()].sort((a,b)=>b.last-a.last||(priority[a.verb]??5)-(priority[b.verb]??5))
+ const title=node('header','','cg-title'),count=node('small',edges.length?nodes.size+' 个节点 · '+edges.length+' 条关系':'等待第一条关系')
+ title.append(node('h2','行业知识图谱'),count);box.replaceChildren(title);box.dataset.edges=edges.length
+ if(!edges.length){box.append(node('p','回答里的环节、角色和出处会在这里逐步连起来。','cg-empty'));return}
+ const industry=history.at(-1).industryName||planAt(latest)?.plan.industry||''
+ if(industry)box.append(node('p',industry,'cg-industry'))
+ const forest=node('div','','cg-forest')
+ for(const group of sorted){
+  const block=node('section','','cg-group')
+  block.append(node('h3',group.title),node('small',({'分工':'承担这项分工','参与':'参与这个环节'})[group.verb]||group.verb,'cg-caption'))
+  const list=node('ul')
+  for(const {name,edge} of group.items){
+   const item=node('li');item.append(node('span',name))
+   if(edge.records[0].t.id===latest)item.classList.add('cg-new')
+   const refs=new Map()
+   for(const r of edge.records){
+    if(r.review?.url&&officialReviewHosts.has(new URL(r.review.url).hostname))refs.set(r.review.url,r.review.title)
+    for(const ref of r.refs||[]){try{const u=new URL(ref.Url);if(u.protocol==='https:'&&/(^|\.)zhihu\.com$/.test(u.hostname))refs.set(u.href,ref.Title)}catch{}}
+   }
+   for(const [url,label] of refs){const a=link('出处 ↗',url,'cg-source');a.title=label;a.setAttribute('aria-label','出处：'+label);a.target='_blank';a.rel='noreferrer';item.append(a)}
+   if(!refs.size)item.append(link('原回答',href('home','turn-'+edge.records[0].t.id),'cg-source'))
+   list.append(item)
+  }
+  block.append(list);forest.append(block)
+ }
+ box.append(forest);box.scrollTop=0
+}
+
 function projectAtlas(container,turnFilter){
  const choices=turnFilter?plans.filter(p=>p.t.id<=turnFilter.id).slice(-1):plans
  if(!choices.length)return
@@ -511,7 +630,9 @@ function projectAtlas(container,turnFilter){
   switcher.onchange=()=>{location.hash=href('route','plan-'+switcher.value)};atlas.append(switcher)
  }
  const related=allNotes().filter(n=>planAt(n.t.id)?.plan.industry===plan.industry&&(!turnFilter||n.t.id===turnFilter.id))
- interactiveAtlas(atlas,plan,t,related);container.append(atlas)
+ interactiveAtlas(atlas,plan,t,related)
+ if(isPrintingIndustry(plan.industry))printIndustryRisks(atlas)
+ container.append(atlas)
 }
 function roleDirectory(batch){
  const people=new Map()
@@ -850,7 +971,7 @@ function chatTurn(t){
  const a=node('article','','turn');a.id='turn-'+t.id
  if(t.parent!=null){const origin=turns.find(r=>r.id===t.parent)?.reply?.notes?.[t.index];if(origin)a.append(link('接着讨论 · '+origin.title,href('home','turn-'+t.parent),'toplink'))}
  a.append(node('div',t.text,'user'))
- if(!t.answer){a.append(node('p',t.working?'刘看山正在处理…':'消息已保存，等待看山工作台接入。','wait'));if(!t.working&&!listening)a.append(button('查看连接指令',openSetup));return a}
+ if(!t.answer){a.append(node('p',t.working?'刘看山正在处理…':t.query?'已收到检索材料，等待完整回答。':'消息已保存，等待看山工作台接入。','wait'));if(!t.working&&!listening)a.append(button('查看连接指令',openSetup));return a}
  const answer=t.reply?.reply||t.answer,plan=planOf(t),lead=answer.split(/\n\s*\n/)[0]
  if(plan?.mode==='learn'&&lead.length<answer.length&&answer.length>520){
   a.append(node('p',lead,'answer-lead'))
@@ -863,7 +984,7 @@ function chatTurn(t){
  const refs=t.sources||[],notes=t.reply?.notes||[]
  const organized=notes.map((n,i)=>presentNote(n,t,i))
  const guide=plan?.mode==='learn',secondary=node('nav','','turn-more-links')
- if(organized.length||planOf(t)){
+ if(organized.length||planOf(t)||planAt(t.id)){
   const links=node('nav','','turn-topics');links.setAttribute('aria-label','这轮整理出的资料')
   if(plan?.mode==='learn'){
    const map=link('',href('route','plan-'+t.id),'map-preview');map.setAttribute('aria-label','本轮行业运作图');map.append(node('b','本轮行业运作图 ↗'),node('span',plan.steps.map(s=>previousStages[s.name]||s.name).join(' → ')));links.append(map)
@@ -895,7 +1016,9 @@ function render(){
  selectIndustryView()
  const {page,id}=route(),isHome=page==='home',address=code+'/'+industryRoot+'/'+page+'/'+id,changed=active!==address
  active=address
+ if(!isHome&&/^graph-\d+$/.test(id)){location.replace(href('home',id.replace('graph-','turn-')));return}
  const broaden=setIndustryView()
+ showConversationGraph(isHome)
  const notes=allNotes(),focus=notes.find(n=>n.topic===page&&n.id===id),content=$('#content')
  const relocated=notes.find(n=>n.id===id&&n.originalTopic===page&&n.topic!==page)
  if(relocated){location.replace(href(relocated.topic,id));return}
@@ -930,7 +1053,7 @@ function render(){
  }
  $('#examples').hidden=!isHome||!!turns.length
  const pending=projectTurns.find(t=>t.answer==null)
- $('#status').textContent=!ready?'正在连接本地服务…':pending?(pending.working?'看山正在处理':'等待看山工作台接入'):listening?'看山已接入':'看山工作台 · 本机演示'
+ $('#status').textContent=!ready?'正在连接本地服务…':pending?(pending.working?'看山正在处理':pending.query?'已收到检索材料，等待回传':'等待看山工作台接入'):listening?'看山已接入':'看山工作台 · 本机演示'
  $('#copy').disabled=!ready;$('#reset').disabled=posting;$('#projects').disabled=posting;$('#command').textContent=instruction();updateSend()
  if(changed)$('#stream').scrollTop=0
  if(id.startsWith('turn-')&&scrolled!==address&&document.getElementById(id)){scrolled=address;document.getElementById(id).scrollIntoView({block:'center'})}
